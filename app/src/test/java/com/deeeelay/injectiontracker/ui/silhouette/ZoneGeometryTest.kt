@@ -106,6 +106,26 @@ class ZoneGeometryTest {
     }
 
     @Test
+    fun thighSpotsSitInStraightEvenlySpacedColumnsAndRows() {
+        BodySide.entries.forEach { side ->
+            val spots = InjectionSite.thighSpots(side)
+            val rows = spots.groupBy { it.name.substringAfter("_ROW").substringBefore('_') }
+            val columns = spots.groupBy { it.name.substringAfterLast('_') }
+            assertThat(rows).hasSize(5)
+            assertThat(columns).hasSize(3)
+            rows.values.forEach { row -> assertThat(row.map { it.viewportY }.toSet()).hasSize(1) }
+            columns.values.forEach { column -> assertThat(column.map { it.viewportX }.toSet()).hasSize(1) }
+            listOf(
+                spots.map { it.viewportX }.distinct().sorted(),
+                spots.map { it.viewportY }.distinct().sorted(),
+            ).forEach { lines ->
+                val gaps = lines.zipWithNext { a, b -> b - a }
+                gaps.forEach { assertThat(it).isWithin(1e-3f).of(gaps.first()) }
+            }
+        }
+    }
+
+    @Test
     fun theLeftThighMirrorsTheRight() {
         InjectionSite.thighSpots(BodySide.RIGHT).zip(InjectionSite.thighSpots(BodySide.LEFT)).forEach { (r, l) ->
             assertThat(l.name).isEqualTo(r.name.replaceFirst("RIGHT", "LEFT"))
