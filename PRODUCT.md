@@ -41,11 +41,11 @@ Must keep (confirmed by the owner):
 
 Current behavior:
 
-- Injection sites are 18 zones on a front-facing body figure, three bands each on both upper arms, both abdomen sides and both upper thighs. Zone ids and positions are pinned in `app/src/main/assets/silhouette_zones.json` and by tests. The owner did not list the zones among the design must-keeps, so changing them is a decision to raise with the owner first.
+- The Log screen offers 12 injection zones on a front-facing body figure zoomed from the lower abdomen to the knees: three bands each on both abdomen sides and both upper thighs. Six upper-arm zones remain defined (18 in all) so that earlier entries still display. Zone ids and positions are pinned in `app/src/main/assets/silhouette_zones.json` and by tests. The owner did not list the zones among the design must-keeps, so changing them is a decision to raise with the owner first.
 - A shot cannot be logged at a future time.
 - Not present: export, heatmap, back-body map, watch or iOS client, multiple medications.
 
-Technical: Kotlin, Jetpack Compose, Material 3. Package `com.deeeelay.injectiontracker`, minSdk 26, targetSdk 35. Version 1.3 (versionCode 4) as of 2026-11-29.
+Technical: Kotlin, Jetpack Compose, Material 3. Package `com.deeeelay.injectiontracker`, minSdk 26, targetSdk 35. Version 1.4 (versionCode 5) as of 2026-11-30.
 
 Open decision: whether Android backup of injection data (`android:allowBackup="true"`, currently on) is wanted. How it fits with "on-device only" has not been decided.
 

@@ -655,9 +655,9 @@
       "name": "Zone Markers",
       "kind": "custom",
       "refersTo": "zone-selected",
-      "description": "Resting, last-used and selected body zones.",
-      "html": "<div class=\"ds-zones\"><i class=\"ds-rest\"></i><i class=\"ds-last\"></i><i class=\"ds-sel\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z\"/></svg></i></div>",
-      "css": ".ds-zones{display:flex;gap:16px;align-items:center}.ds-zones i{display:grid;place-items:center;border-radius:9999px}.ds-rest{width:11px;height:11px;border:1.5px solid #49454F}.ds-last{width:11px;height:11px;border:1.5px solid #79747E;background:radial-gradient(circle,#49454F 0 3px,transparent 3.5px)}.ds-sel{width:20px;height:20px;background:#6750A4;color:#fff;box-shadow:0 0 0 2px #FEF7FF}"
+      "description": "Last-used and selected body zones. Other zones are not drawn.",
+      "html": "<div class=\"ds-zones\"><i class=\"ds-last\"></i><i class=\"ds-sel\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z\"/></svg></i></div>",
+      "css": ".ds-zones{display:flex;gap:16px;align-items:center}.ds-zones i{display:grid;place-items:center;border-radius:9999px}.ds-last{width:10px;height:10px;background:#49454F}.ds-sel{width:20px;height:20px;background:#6750A4;color:#fff;box-shadow:0 0 0 2px #FEF7FF}"
     },
     {
       "name": "Snackbar",

@@ -58,7 +58,7 @@ class P1LogAndHomeSnapshotTest(private val night: Boolean) {
     @Test
     fun logRestWithLastSite() = log(
         "rest_last_site",
-        base.copy(lastSite = InjectionSite.RIGHT_UPPER_ARM_PROXIMAL, lastSiteAt = lastAt),
+        base.copy(lastSite = InjectionSite.RIGHT_UPPER_THIGH_PROXIMAL, lastSiteAt = lastAt),
     )
 
     @Test
@@ -66,7 +66,7 @@ class P1LogAndHomeSnapshotTest(private val night: Boolean) {
         "selected",
         base.copy(
             site = InjectionSite.RIGHT_UPPER_THIGH_MID,
-            lastSite = InjectionSite.RIGHT_UPPER_ARM_PROXIMAL,
+            lastSite = InjectionSite.RIGHT_UPPER_THIGH_PROXIMAL,
             lastSiteAt = lastAt,
         ),
     )

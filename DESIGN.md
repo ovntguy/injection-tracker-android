@@ -194,10 +194,10 @@ One violet family on quiet violet-tinted neutrals, with red held back for things
 ### Neutral
 - **Paper** (`paper`): the screen background.
 - **Ink** (`ink`): primary text.
-- **Soft Ink** (`ink-soft`): supporting text, the next-shot card label, side labels and resting zone rings.
+- **Soft Ink** (`ink-soft`): supporting text, the next-shot card label, side labels and the last-used zone dot on Log.
 - **Card Tint** (`card-tint`): the Next shot card. This is the one override of the baseline.
 - **Nav Tint** (`nav-tint`): the bottom navigation bar.
-- **Outline** (`outline`, `outline-faint`): outlined controls and the ring around the last-used zone; the faint step is the divider above the Log screen's bottom bar.
+- **Outline** (`outline`, `outline-faint`): outlined controls; the faint step is the divider above the Log screen's bottom bar.
 - **Figure Line** (`figure-line`): the body outline, the same gray in both modes, with a 6% fill of the same color.
 
 ### Alert
@@ -238,7 +238,7 @@ Single-column phone screens, edge to edge with system insets. Home, Setup, Edit 
 
 Three destinations sit in a bottom navigation bar: Home, Calendar and Settings. Setup, Log injection and Edit regimen are full screens.
 
-Home gives the body figure whatever height is left, between 88dp and 336dp, with the figure and the last-site text side by side in equal halves. Under 160dp the R and L labels hide and the marker shrinks to 12dp. Home scrolls only when less than 88dp remains. On Log the figure also fills the available height, and the zone readout and Save button stay pinned at the bottom.
+Home gives the body figure whatever height is left, between 88dp and 336dp, with the figure and the last-site text side by side in equal halves. Under 160dp the R and L labels hide and the marker shrinks to 12dp. Home scrolls only when less than 88dp remains. On Log the figure is zoomed from the lower abdomen to just above the knees and fills the available space, and the zone readout and Save button stay pinned at the bottom.
 
 The calendar is a Sunday-first seven-column grid with 40dp day circles in 52dp-tall cells. Layouts are checked on Pixel 5 and 360 by 640dp snapshots. There is no tablet layout.
 
@@ -286,7 +286,7 @@ Familiar and roomy: stock Android controls with generous space and easy tap targ
 - A failed save shows a long snackbar on the form, kept above the keyboard.
 
 ### Body Figure
-- A front-facing outline with 18 zones. On Log, each zone is a 14dp hollow ring with a 48dp touch target; the last-used zone adds a 6dp center dot; the selection is a 20dp violet disc with a check and a surface-colored halo. On Home, only the last site shows, as a 16dp ringed dot.
+- A front-facing outline. Log shows it zoomed, without the arms, and offers 12 zones (abdomen and thighs) whose centers are at least 48dp apart; short screens scroll instead of shrinking it. Zones are not drawn until used, so no rings clutter the figure: the last-used zone is a 10dp solid dot, a tap within 52dp selects the nearest zone, and the selection is a 20dp violet disc with a check and a surface-colored halo. Home shows the whole body and only the last site, as a 16dp ringed dot. The six upper-arm zones are no longer offered, but entries saved with them still display.
 - Night drawables exist alongside the day ones with the same line color. R is the screen's left side and L is its right.
 
 ### Calendar Day

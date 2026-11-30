@@ -39,7 +39,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -134,6 +133,7 @@ fun LogDoneContent(
                 .padding(padding),
         ) {
             val viewportHeight = maxHeight
+            val figureMaxWidth = maxWidth - (ScreenPadding + HitPadding) * 2
             FigureFillColumn(
                 viewportHeight = viewportHeight,
                 modifier = Modifier
@@ -163,8 +163,8 @@ fun LogDoneContent(
                     }
                 },
                 figure = { availableHeight ->
-                    val scale = ZoneGeometry.logFigureScale(availableHeight.value)
-                    val crop = ZoneGeometry.LOG_BODY_CROP
+                    val scale = ZoneGeometry.logFigureScale(availableHeight.value, figureMaxWidth.value)
+                    val crop = ZoneGeometry.LOG_CROP
                     InjectionSilhouette(
                         modifier = Modifier.size(
                             width = (crop.width * scale).dp + HitPadding * 2,
@@ -296,8 +296,11 @@ private fun ZoneReadoutBlock(state: LogDoneState, zone: ZoneId) {
     if (last != null && lastAt != null) {
         Spacer(Modifier.height(4.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            LastSiteLegendGlyph()
-            Spacer(Modifier.width(6.dp))
+            // The glyph is a legend for the marker on the figure; a retired arm zone has none.
+            if (last in InjectionSite.LOG_SITES) {
+                LastSiteLegendGlyph()
+                Spacer(Modifier.width(6.dp))
+            }
             Text(
                 stringResource(
                     R.string.log_readout_last_time,
@@ -311,15 +314,10 @@ private fun ZoneReadoutBlock(state: LogDoneState, zone: ZoneId) {
     }
 }
 
-/** 12 dp copy of the last-site glyph (ring + center dot); doubles as the legend. */
+/** Copy of the last-site dot; doubles as the legend. */
 @Composable
 private fun LastSiteLegendGlyph() {
-    val ring = MaterialTheme.colorScheme.outline
     val dot = MaterialTheme.colorScheme.onSurfaceVariant
-    Canvas(Modifier.size(12.dp)) {
-        val stroke = 1.5.dp.toPx() * 12f / ZoneGeometry.REST_RING_DP
-        drawCircle(ring, size.minDimension / 2 - stroke / 2, style = Stroke(stroke))
-        drawCircle(dot, ZoneGeometry.LAST_SITE_DOT_DP.dp.toPx() / 2 * 12f / ZoneGeometry.REST_RING_DP)
-    }
+    Canvas(Modifier.size(ZoneGeometry.LAST_SITE_DOT_DP.dp)) { drawCircle(dot) }
 }
 

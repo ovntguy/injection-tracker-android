@@ -80,50 +80,100 @@ class ZoneGeometryTest {
     }
 
     @Test
-    fun logFigureScalesByBodyCropBetween1point7And2point0() {
-        val cropH = ZoneGeometry.LOG_BODY_CROP.height
-        // Plenty of height: capped at the 2.0 dp/unit target (no width cap).
-        assertThat(ZoneGeometry.logFigureScale(2000f)).isEqualTo(2.0f)
-        // Tight: floored at 1.7 dp/unit; the screen scrolls instead.
-        assertThat(ZoneGeometry.logFigureScale(100f)).isEqualTo(1.7f)
-        // In between: the body crop fills the available height.
-        assertThat(ZoneGeometry.logFigureScale(cropH * 1.85f)).isWithin(1e-4f).of(1.85f)
+    fun logFigureScaleFillsTheSpaceBetween4And6DpPerUnit() {
+        val crop = ZoneGeometry.LOG_CROP
+        assertThat(ZoneGeometry.logFigureScale(2000f, 2000f)).isEqualTo(6.0f)
+        // Short screens hold the floor and scroll instead.
+        assertThat(ZoneGeometry.logFigureScale(100f, 2000f)).isEqualTo(4.0f)
+        assertThat(ZoneGeometry.logFigureScale(crop.height * 5f, 2000f)).isWithin(1e-4f).of(5f)
+        // A narrow screen limits the scale by width.
+        assertThat(ZoneGeometry.logFigureScale(2000f, crop.width * 4.5f)).isWithin(1e-4f).of(4.5f)
+        // The floor fits a 320 dp wide screen (24 dp screen and 16 dp hit padding per side).
+        assertThat(crop.width * ZoneGeometry.MIN_DP_PER_UNIT).isAtMost(320f - 80f)
     }
 
     @Test
-    fun bodyCropIsDesignBodyBoundsPlusSixUnits() {
-        // Design polish spec (revised 09:45 CST): bodyBounds x 32.9–107.1, y 5–215, + 6 units.
-        assertThat(ZoneGeometry.BODY_X).isEqualTo(32.9f)
-        assertThat(ZoneGeometry.BODY_X + ZoneGeometry.BODY_WIDTH).isWithin(1e-4f).of(107.1f)
-        assertThat(ZoneGeometry.BODY_Y).isEqualTo(5f)
-        assertThat(ZoneGeometry.BODY_Y + ZoneGeometry.BODY_HEIGHT).isEqualTo(215f)
-        val crop = ZoneGeometry.LOG_BODY_CROP
-        assertThat(crop.x).isWithin(1e-4f).of(26.9f)
-        assertThat(crop.y).isEqualTo(-1f)
-        assertThat(crop.width).isWithin(1e-4f).of(86.2f)
-        assertThat(crop.height).isEqualTo(222f)
-        // The crop is centered on the body, and every zone center is inside it.
-        assertThat(crop.x + crop.width / 2).isWithin(1e-4f).of(ZoneGeometry.BODY_X + ZoneGeometry.BODY_WIDTH / 2)
-        InjectionSite.entries.forEach { site ->
-            assertThat(site.viewportX).isIn(com.google.common.collect.Range.open(crop.x, crop.x + crop.width))
-            assertThat(site.viewportY).isIn(com.google.common.collect.Range.open(crop.y, crop.y + crop.height))
+    fun logOffersTheAbdomenAndThighZonesOnly() {
+        assertThat(InjectionSite.LOG_SITES).hasSize(12)
+        assertThat(InjectionSite.LOG_SITES.map { it.zoneId }.filter { "upper_arm" in it }).isEmpty()
+    }
+
+    @Test
+    fun logZoneCentersStayAtLeast48DpApart() {
+        val sites = InjectionSite.LOG_SITES
+        for (a in sites) {
+            for (b in sites - a) {
+                val units = kotlin.math.hypot(a.viewportX - b.viewportX, a.viewportY - b.viewportY)
+                assertThat(units * ZoneGeometry.MIN_DP_PER_UNIT).isAtLeast(48f - 1e-3f)
+            }
+        }
+    }
+
+    @Test
+    fun everyLogZoneHasRoomForA48DpTargetInsideTheCrop() {
+        val crop = ZoneGeometry.LOG_CROP
+        val half = 24f / ZoneGeometry.MIN_DP_PER_UNIT
+        InjectionSite.LOG_SITES.forEach { site ->
+            assertThat(site.viewportX - half).isAtLeast(crop.x)
+            assertThat(site.viewportX + half).isAtMost(crop.x + crop.width)
+            assertThat(site.viewportY - half).isAtLeast(crop.y)
+            assertThat(site.viewportY + half).isAtMost(crop.y + crop.height)
         }
     }
 
     @Test
     fun croppedMarkerCentersStillDeriveFromCxCyAndSnap() {
-        val crop = ZoneGeometry.LOG_BODY_CROP
-        val unitPx = 2.0f * pxPerDp
+        val crop = ZoneGeometry.LOG_CROP
+        val unitPx = ZoneGeometry.MIN_DP_PER_UNIT * pxPerDp
         val cw = crop.width * unitPx
         val ch = crop.height * unitPx
-        InjectionSite.entries.forEach { site ->
+        InjectionSite.LOG_SITES.forEach { site ->
             val p = ZoneGeometry.markerCenter(site, cw, ch, crop)
             assertThat(p.x).isWithin(1e-2f).of((site.viewportX - crop.x) * unitPx)
             assertThat(p.y).isWithin(1e-2f).of((site.viewportY - crop.y) * unitPx)
-            assertThat(ZoneGeometry.snapToZone(p.x, p.y, cw, ch, pxPerDp, crop)).isEqualTo(site)
+            assertThat(
+                ZoneGeometry.snapToZone(p.x, p.y, cw, ch, pxPerDp, crop, sites = InjectionSite.LOG_SITES),
+            ).isEqualTo(site)
         }
-        val top = ZoneGeometry.markerCenter(InjectionSite.RIGHT_UPPER_ARM_PROXIMAL, cw, ch, crop)
-        assertThat(ZoneGeometry.snapToZone(top.x, top.y - 28.2f * pxPerDp, cw, ch, pxPerDp, crop)).isNull()
+    }
+
+    @Test
+    fun logTapAnywhereBetweenNeighboringZonesUpAndDownSelectsOne() {
+        // No rings are drawn, so there must be no dead strip down a side of the figure.
+        val crop = ZoneGeometry.LOG_CROP
+        listOf(ZoneGeometry.MIN_DP_PER_UNIT, ZoneGeometry.MAX_DP_PER_UNIT).forEach { dpPerUnit ->
+            val unitPx = dpPerUnit * pxPerDp
+            val cw = crop.width * unitPx
+            val ch = crop.height * unitPx
+            InjectionSite.LOG_SITES.groupBy { it.viewportX < 70f }.values.forEach { side ->
+                side.sortedBy { it.viewportY }.zipWithNext().forEach { (upper, lower) ->
+                    val a = ZoneGeometry.markerCenter(upper, cw, ch, crop)
+                    val b = ZoneGeometry.markerCenter(lower, cw, ch, crop)
+                    for (step in 0..20) {
+                        val t = step / 20f
+                        val hit = ZoneGeometry.snapToZone(
+                            a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, cw, ch, pxPerDp, crop,
+                            rejectDp = ZoneGeometry.LOG_REJECT_DISTANCE_DP, sites = InjectionSite.LOG_SITES,
+                        )
+                        assertThat(hit).isAnyOf(upper, lower)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun logTapWhereAnArmZoneWasSelectsNoArmZone() {
+        val crop = ZoneGeometry.LOG_CROP
+        val unitPx = ZoneGeometry.MIN_DP_PER_UNIT * pxPerDp
+        val cw = crop.width * unitPx
+        val ch = crop.height * unitPx
+        val arm = ZoneGeometry.markerCenter(InjectionSite.RIGHT_UPPER_ARM_DISTAL, cw, ch, crop)
+        val hit = ZoneGeometry.snapToZone(
+            arm.x, arm.y, cw, ch, pxPerDp, crop,
+            rejectDp = ZoneGeometry.LOG_REJECT_DISTANCE_DP, sites = InjectionSite.LOG_SITES,
+        )
+        assertThat(hit).isNull()
     }
 
     @Test
@@ -139,10 +189,9 @@ class ZoneGeometryTest {
 
     @Test
     fun glyphSizesMatchDesignSpec() {
-        assertThat(ZoneGeometry.REST_RING_DP).isEqualTo(14f)
         assertThat(ZoneGeometry.SELECTED_DISC_DP).isEqualTo(20f)
         assertThat(ZoneGeometry.SELECTED_CHECK_DP).isEqualTo(12f)
-        assertThat(ZoneGeometry.LAST_SITE_DOT_DP).isEqualTo(6f)
+        assertThat(ZoneGeometry.LAST_SITE_DOT_DP).isEqualTo(10f)
         assertThat(ZoneGeometry.HOME_DOT_DP).isEqualTo(10f)
         assertThat(ZoneGeometry.HOME_HALO_DP).isEqualTo(1.5f)
         assertThat(ZoneGeometry.HOME_RING_STROKE_DP).isEqualTo(1.5f)
