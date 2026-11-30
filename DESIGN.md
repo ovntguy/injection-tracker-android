@@ -262,13 +262,13 @@ Familiar and roomy: stock Android controls with generous space and easy tap targ
 ### Buttons
 - **Shape:** full pill, 40dp tall, full width on Home and the forms.
 - **Primary:** filled Action Violet. Log injection, Save log, Save and continue, Save changes, Mark missed.
-- **Outlined:** Mark as missed on Home.
+- **Outlined:** Mark as missed on Home, shown only once the shot is due.
 - **Text:** Edit regimen, Cancel, Enable, Turn on.
 - **States:** Material state layers. Save log stays disabled until a zone is picked and while the chosen time is in the future.
 
 ### Cards / Containers
 - **Next shot card:** Card Tint, 12dp corners, 20dp padding, three lines 8dp apart: label, due date and time, relative time. The year shows only when it is not the current year, and a long date wraps only after the dot. Only the relative line turns red when overdue.
-- **Notifications-off card:** Alert Wash, 16dp padding, a sentence and an Enable button.
+- **Notifications-off card:** directly under the next-shot card. Alert Wash, 16dp side padding, a sentence and a Turn on button.
 
 ### Inputs / Fields
 - **Style:** outlined, 4dp corners, floating label. Frequency is a read-only exposed dropdown. Date and time are side-by-side fields that open the Material date and time pickers; the time picker follows the phone's 12 or 24 hour setting.
@@ -282,7 +282,7 @@ Familiar and roomy: stock Android controls with generous space and easy tap targ
 - Settings rows are Material list items with trailing switches or a chevron. Switches show off and disabled while notifications are blocked.
 
 ### Feedback
-- Snackbars confirm "Regimen updated" and "Marked missed". Mark as missed asks first, in a bottom sheet.
+- Snackbars confirm "Regimen updated" and "Marked missed". Mark as missed asks first, in a bottom sheet that shows the new next-shot date; "Marked missed" appears only after the save succeeds, and a failure says so. Deleting an entry, or an edit that moves the next shot, asks first in the same kind of sheet and shows the date change.
 - A failed save shows a long snackbar on the form, kept above the keyboard.
 
 ### Body Figure
@@ -290,7 +290,7 @@ Familiar and roomy: stock Android controls with generous space and easy tap targ
 - Night drawables exist alongside the day ones with the same line color. R is the screen's left side and L is its right.
 
 ### Calendar Day
-- Selected: Violet Wash circle. Today: 1dp Action Violet outline with a bold violet number. Status shapes sit 2dp under the circle.
+- Selected: Violet Wash circle. Today: 1dp Action Violet outline with a bold violet number. Status shapes sit inside the circle, under the number, so each belongs clearly to its day. Each day speaks its full date and status to screen readers. In the day list, a logged shot has an edit icon and a miss a delete icon.
 
 ## Do's and Don'ts
 

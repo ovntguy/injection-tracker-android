@@ -23,7 +23,7 @@
     <string name="action_edit_regimen">Edit regimen</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_mark_missed">Mark missed</string>
-    <string name="action_enable">Enable</string>
+    <string name="action_enable">Turn on</string>
     <string name="action_back">Back</string>
     <string name="action_ok">OK</string>
 
@@ -37,6 +37,7 @@
     <string name="home_marked_missed">Marked missed · schedule updated</string>
     <string name="home_notif_denied">Notifications are off. Turn them on to get your shot reminders.</string>
     <string name="home_dose_frequency">%1$s · %2$s</string>
+    <string name="home_missed_failed">Couldn’t mark it missed. Please try again.</string>
 
     <string name="log_done_title">Log injection</string>
     <string name="log_done_tap_site">Tap where you injected</string>
@@ -49,11 +50,26 @@
 
     <string name="missed_title">Mark as missed?</string>
     <string name="missed_body">Your next dose will be scheduled from now, not the original due time. No site is recorded.</string>
+    <string name="missed_next">Next shot: %1$s</string>
+
+    <string name="edit_log_title">Edit entry</string>
+    <string name="action_delete_entry">Delete entry</string>
+    <string name="delete_entry_title">Delete this entry?</string>
+    <string name="delete_entry_body">This removes it from your history. You can’t undo this.</string>
+    <string name="save_edit_title">Save changes?</string>
+    <string name="schedule_moves">Your next shot moves from %1$s to %2$s.</string>
+    <string name="schedule_stays">Your next shot stays %1$s.</string>
 
     <string name="calendar_title">Calendar</string>
     <string name="calendar_done">Done</string>
     <string name="calendar_missed">Missed</string>
     <string name="calendar_upcoming">Upcoming</string>
+    <string name="calendar_previous_month">Previous month</string>
+    <string name="calendar_next_month">Next month</string>
+    <string name="calendar_day_today">today</string>
+    <string name="calendar_day_done">shot done</string>
+    <string name="calendar_day_missed">shot missed</string>
+    <string name="calendar_day_upcoming">next shot</string>
     <string name="calendar_nothing_logged">Nothing logged this day</string>
     <string name="calendar_row_done">Done · %1$s</string>
     <string name="calendar_row_missed">Marked at %1$s</string>

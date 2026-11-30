@@ -12,6 +12,37 @@ object Scheduling {
         loggedAt.plus(interval(frequency))
 
     /**
+     * Upcoming after logs are added, edited or deleted. Only the newest log (done or missed) drives
+     * the schedule, so adding or fixing an older entry never makes a dose due sooner.
+     *
+     * - No logs left: back to the regimen's start date/time.
+     * - The newest log's time is unchanged: keep [currentNext], and never closer than one interval.
+     * - The newest log's time changed: that time plus the interval.
+     */
+    fun nextAfterLogChange(
+        currentNext: Instant,
+        newestBefore: Instant?,
+        newestAfter: Instant?,
+        startDateTime: Instant,
+        frequency: Frequency,
+    ): Instant {
+        if (newestAfter == null) return if (newestBefore == null) currentNext else startDateTime
+        if (newestAfter == newestBefore) return notBeforeSpacing(currentNext, newestAfter, frequency)
+        return nextAfterTerminalLog(newestAfter, frequency)
+    }
+
+    /** [next], moved later if it is less than one interval after the newest log. */
+    fun notBeforeSpacing(next: Instant, newestLogAt: Instant?, frequency: Frequency): Instant {
+        if (newestLogAt == null) return next
+        val earliest = nextAfterTerminalLog(newestLogAt, frequency)
+        return if (next.isBefore(earliest)) earliest else next
+    }
+
+    /** A shot can only be marked missed once it is due. */
+    fun canMarkMissed(nextInjectionAt: Instant, now: Instant): Boolean =
+        !now.isBefore(nextInjectionAt)
+
+    /**
      * Upcoming after a frequency or anchor (start date/time) edit. Past logs are not rewritten.
      *
      * - No terminal log yet: upcoming is the (possibly new) start date/time.

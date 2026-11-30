@@ -30,7 +30,7 @@ Install the debug APK from `app/build/outputs/apk/debug/`.
 - **Home:** next shot (with Overdue when due time has passed), last site as a single period-sized primary dot on the frontal silhouette, **Log injection**, **I missed it**.
 - **Log done:** editable date/time (defaults to now) and one of 12 frontal zones (3 bands on each abdomen side and upper thigh) on a zoomed figure. Next due = log time + 7 or 14 days.
 - **Log missed:** confirmation sheet, no site. Next due = now + interval (not the original due time).
-- **Calendar:** past actual logs plus the next upcoming mark (completed circle, missed diamond, upcoming outline).
+- **Calendar:** past actual logs plus the next upcoming mark (completed circle, missed diamond, upcoming outline). Tap a logged shot to edit or delete it, or a miss to delete it.
 - **Settings:** independent Day-before and At-time reminder switches, plus Edit regimen.
 - **Dark mode:** follows the system light/dark setting.
 - **Edit regimen:** same fields as setup. Past logs are not rewritten. A start (anchor) change moves the upcoming date to the first slot on the new cadence that is at least one full interval after the last log, so a dose is never due sooner than prescribed; a frequency-only change makes it last log + the new interval.

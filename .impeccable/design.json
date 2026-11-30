@@ -649,7 +649,7 @@
       "refersTo": "calendar-day-selected",
       "description": "Selected day with Done and Missed shapes.",
       "html": "<div class=\"ds-day\"><span class=\"ds-num\">7</span><span class=\"ds-marks\"><i class=\"ds-done\"></i><i class=\"ds-miss\"></i></span></div>",
-      "css": ".ds-day{font-family:Roboto,sans-serif;display:inline-flex;flex-direction:column;align-items:center;gap:2px}.ds-num{width:40px;height:40px;border-radius:9999px;background:#EADDFF;color:#21005D;display:grid;place-items:center;font-size:14px}.ds-marks{display:flex;gap:2px;align-items:center}.ds-done{width:8px;height:8px;border-radius:9999px;background:#6750A4}.ds-miss{width:6px;height:6px;background:#B3261E;transform:rotate(45deg)}"
+      "css": ".ds-day{font-family:Roboto,sans-serif;display:inline-block;position:relative;width:40px;height:40px}.ds-num{width:40px;height:40px;border-radius:9999px;background:#EADDFF;color:#21005D;display:grid;place-items:center;font-size:14px}.ds-marks{position:absolute;left:0;right:0;bottom:3px;justify-content:center;display:flex;gap:2px;align-items:center}.ds-done{width:7px;height:7px;border-radius:9999px;background:#6750A4}.ds-miss{width:5px;height:5px;background:#B3261E;transform:rotate(45deg)}"
     },
     {
       "name": "Zone Markers",

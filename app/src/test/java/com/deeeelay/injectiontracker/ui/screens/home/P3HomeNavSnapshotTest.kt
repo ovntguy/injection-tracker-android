@@ -50,6 +50,9 @@ internal object P3Fixtures {
     /** New user, or only missed logs: same state (missed never sets a last site). */
     val noDoneLogs = hasDoneLog.copy(lastSite = null, lastSiteAt = null)
 
+    /** Two days overdue: the only time Mark as missed is offered. */
+    val overdue = hasDoneLog.copy(nextInjectionAt = now.minus(Duration.ofDays(2)))
+
     @Composable
     fun Home(state: HomeUiState) = InjectionTrackerTheme {
         Surface {
@@ -69,15 +72,15 @@ internal object P3Fixtures {
 
     /** 360×640 Home with the bottom nav, the short-screen case the height cap is written for. */
     @Composable
-    fun HomeWithNav(state: HomeUiState) = InjectionTrackerTheme {
+    fun HomeWithNav(state: HomeUiState, notificationsOff: Boolean = false) = InjectionTrackerTheme {
         Scaffold(
             bottomBar = { MainNavigationBar(selected = MainTab.Home, onSelect = {}) },
         ) { padding ->
             Box(Modifier.padding(padding).fillMaxSize()) {
                 HomeContent(
                     state = state,
-                    remindersWanted = false,
-                    notificationsAllowed = true,
+                    remindersWanted = notificationsOff,
+                    notificationsAllowed = !notificationsOff,
                     onLogInjection = {},
                     onMarkMissed = {},
                     onEditRegimen = {},
@@ -116,6 +119,9 @@ class P3HomeNavSnapshotTest(private val night: Boolean) {
     fun homeNoShotsLoggedYet() = paparazzi.snapshot("home_no_shots_yet_$mode") { P3Fixtures.Home(P3Fixtures.noDoneLogs) }
 
     @Test
+    fun homeOverdue() = paparazzi.snapshot("home_overdue_$mode") { P3Fixtures.Home(P3Fixtures.overdue) }
+
+    @Test
     fun nextShotUpcomingStates() = paparazzi.snapshot("next_shot_upcoming_$mode") {
         Cards(
             P3Fixtures.due, // in 7 days
@@ -152,7 +158,7 @@ class P3HomeNavSnapshotTest(private val night: Boolean) {
         InjectionTrackerTheme {
             Surface {
                 Column(verticalArrangement = Arrangement.spacedBy(24.dp), modifier = Modifier.padding(vertical = 24.dp)) {
-                    MissedSheetContent(onConfirm = {}, onCancel = {})
+                    MissedSheetContent(nextIfMissed = "Nov 28\u00a0\u00b7 10:00\u00a0AM", onConfirm = {}, onCancel = {})
                     Snackbar(modifier = Modifier.padding(horizontal = 12.dp)) {
                         Text(stringResource(R.string.home_marked_missed))
                     }
@@ -193,4 +199,9 @@ class P3HomeSmallScreenSnapshotTest(private val night: Boolean) {
 
     @Test
     fun homeNoShotsLoggedYet() = paparazzi.snapshot("home_small_no_shots_yet_$mode") { P3Fixtures.HomeWithNav(P3Fixtures.noDoneLogs) }
+
+    @Test
+    fun homeOverdueWithNotificationsOff() = paparazzi.snapshot("home_small_overdue_notif_off_$mode") {
+        P3Fixtures.HomeWithNav(P3Fixtures.overdue, notificationsOff = true)
+    }
 }

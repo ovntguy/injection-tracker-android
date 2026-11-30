@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -102,12 +103,16 @@ fun LogDoneContent(
     scrollState: ScrollState = rememberScrollState(),
     maxDate: LocalDate? = null,
     snackbarHost: @Composable () -> Unit = {},
+    title: String = stringResource(R.string.log_done_title),
+    saveLabel: String = stringResource(R.string.action_save_log),
+    actions: @Composable RowScope.() -> Unit = {},
 ) {
     Scaffold(
         snackbarHost = snackbarHost,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.log_done_title)) },
+                title = { Text(title) },
+                actions = actions,
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -124,6 +129,7 @@ fun LogDoneContent(
                 zone = zone,
                 contentUnderneath = scrollState.canScrollForward,
                 onSave = onSave,
+                saveLabel = saveLabel,
             )
         },
     ) { padding ->
@@ -197,6 +203,7 @@ private fun LogBottomBar(
     zone: ZoneId,
     contentUnderneath: Boolean,
     onSave: () -> Unit,
+    saveLabel: String,
 ) {
     val divider = MaterialTheme.colorScheme.outlineVariant
     Surface(
@@ -222,7 +229,7 @@ private fun LogBottomBar(
                 enabled = state.canSave,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(stringResource(R.string.action_save_log))
+                Text(saveLabel)
             }
         }
     }

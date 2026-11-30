@@ -18,6 +18,17 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import com.deeeelay.injectiontracker.domain.InjectionLog
+import com.deeeelay.injectiontracker.ui.components.ConfirmSheet
+import com.deeeelay.injectiontracker.ui.components.SaveFailedSnackbarHost
+import com.deeeelay.injectiontracker.ui.components.scheduleChangeText
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,14 +64,33 @@ import java.time.format.TextStyle
 import java.util.Locale
 
 @Composable
-fun CalendarScreen(viewModel: CalendarViewModel) {
+fun CalendarScreen(viewModel: CalendarViewModel, onEditLog: (String) -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    CalendarContent(
-        state = state,
-        onPrev = viewModel::previousMonth,
-        onNext = viewModel::nextMonth,
-        onSelect = viewModel::selectDate,
-    )
+    val pendingDelete by viewModel.pendingDelete.collectAsStateWithLifecycle()
+    val deleteFailed by viewModel.deleteFailed.collectAsStateWithLifecycle()
+    Box(Modifier.fillMaxSize()) {
+        CalendarContent(
+            state = state,
+            onPrev = viewModel::previousMonth,
+            onNext = viewModel::nextMonth,
+            onSelect = viewModel::selectDate,
+            onEditShot = { onEditLog(it.id) },
+            onDeleteMissed = viewModel::requestDelete,
+        )
+        Box(Modifier.align(Alignment.BottomCenter)) {
+            SaveFailedSnackbarHost(deleteFailed, onShown = viewModel::clearDeleteFailed)
+        }
+    }
+    pendingDelete?.let { pending ->
+        ConfirmSheet(
+            title = stringResource(R.string.delete_entry_title),
+            body = stringResource(R.string.delete_entry_body),
+            scheduleLine = scheduleChangeText(pending.from, pending.to),
+            confirmLabel = stringResource(R.string.action_delete_entry),
+            onConfirm = viewModel::confirmDelete,
+            onCancel = viewModel::dismissDelete,
+        )
+    }
 }
 
 @Composable
@@ -71,6 +101,8 @@ fun CalendarContent(
     onSelect: (LocalDate) -> Unit,
     now: Instant = Instant.now(),
     zone: ZoneId = ZoneId.systemDefault(),
+    onEditShot: (InjectionLog) -> Unit = {},
+    onDeleteMissed: (InjectionLog) -> Unit = {},
 ) {
     Column(
         modifier = Modifier
@@ -89,7 +121,15 @@ fun CalendarContent(
         )
         CalendarLegend()
         state.selectedDate?.let { date ->
-            DayDetail(date = date, entries = state.selectedEntries, today = state.today, now = now, zone = zone)
+            DayDetail(
+                date = date,
+                entries = state.selectedEntries,
+                today = state.today,
+                now = now,
+                zone = zone,
+                onEditShot = onEditShot,
+                onDeleteMissed = onDeleteMissed,
+            )
         }
     }
 }
@@ -101,7 +141,10 @@ private fun MonthHeader(month: YearMonth, onPrev: () -> Unit, onNext: () -> Unit
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onPrev) {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = null)
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                contentDescription = stringResource(R.string.calendar_previous_month),
+            )
         }
         Text(
             text = Formatters.monthTitle(month),
@@ -110,7 +153,10 @@ private fun MonthHeader(month: YearMonth, onPrev: () -> Unit, onNext: () -> Unit
             textAlign = TextAlign.Center,
         )
         IconButton(onClick = onNext) {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = stringResource(R.string.calendar_next_month),
+            )
         }
     }
 }
@@ -197,10 +243,23 @@ private fun DayCell(
         today -> scheme.primary
         else -> scheme.onSurface
     }
+    // What a screen reader says for the day: the full date, then what the markers show.
+    val spoken = listOfNotNull(
+        SpokenDay.format(date),
+        stringResource(R.string.calendar_day_today).takeIf { today },
+        stringResource(R.string.calendar_day_done).takeIf { marks?.hasCompleted == true },
+        stringResource(R.string.calendar_day_missed).takeIf { marks?.hasMissed == true },
+        stringResource(R.string.calendar_day_upcoming).takeIf { marks?.hasUpcoming == true },
+    ).joinToString(", ")
+    val isSelected = selected
     Column(
         modifier = modifier
             .height(DayCellHeight)
-            .clickable(onClick = onSelect),
+            .clickable(onClick = onSelect)
+            .semantics {
+                contentDescription = spoken
+                this.selected = isSelected
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(modifier = circle, contentAlignment = Alignment.Center) {
@@ -209,29 +268,35 @@ private fun DayCell(
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = if (today) FontWeight.Bold else FontWeight.Normal,
                 color = numberColor,
+                modifier = Modifier.clearAndSetSemantics {},
             )
-        }
-        // Markers sit 2 dp below the circle, 2 dp apart, centered.
-        Row(
-            modifier = Modifier.padding(top = MarkerGap),
-            horizontalArrangement = Arrangement.spacedBy(MarkerGap),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (marks?.hasCompleted == true) DoneGlyph(CellGlyph)
-            if (marks?.hasMissed == true) MissedGlyph(CellGlyph)
-            if (marks?.hasUpcoming == true) UpcomingGlyph(CellGlyph)
+            // Markers sit inside the circle, under the number, so each clearly belongs to its day.
+            Row(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = MarkerInset),
+                horizontalArrangement = Arrangement.spacedBy(MarkerGap),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (marks?.hasCompleted == true) DoneGlyph(CellGlyph)
+                if (marks?.hasMissed == true) MissedGlyph(CellGlyph)
+                if (marks?.hasUpcoming == true) UpcomingGlyph(CellGlyph)
+            }
         }
     }
 }
 
+private val SpokenDay: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, MMMM d")
+
 private val DateCircle = 40.dp
 private val TodayOutline = 1.dp
 private val MarkerGap = 2.dp
-private val CellGlyph = 8.dp
+private val MarkerInset = 3.dp
+private val CellGlyph = 7.dp
 private val LegendGlyph = 12.dp
 
-/** 40 dp circle + 2 dp gap + glyph row + 2 dp so the next week does not collide with markers. */
-private val DayCellHeight = DateCircle + MarkerGap + CellGlyph + MarkerGap
+/** 40 dp circle plus 12 dp between weeks. */
+private val DayCellHeight = DateCircle + 12.dp
 
 /** Same vectors in the cells, the legend and the detail rows (item 9). */
 @Composable
@@ -309,6 +374,8 @@ private fun DayDetail(
     today: LocalDate,
     now: Instant,
     zone: ZoneId,
+    onEditShot: (InjectionLog) -> Unit,
+    onDeleteMissed: (InjectionLog) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
@@ -332,11 +399,19 @@ private fun DayDetail(
                     glyph = { DoneGlyph(LegendGlyph) },
                     headline = entry.log.site?.let { ZoneReadout.label(it) } ?: stringResource(R.string.calendar_done),
                     supporting = stringResource(R.string.calendar_row_done, time),
+                    action = if (entry.log.site == null) {
+                        RowAction(Icons.Filled.Delete, R.string.action_delete_entry) { onDeleteMissed(entry.log) }
+                    } else {
+                        RowAction(Icons.Filled.Edit, R.string.edit_log_title) { onEditShot(entry.log) }
+                    },
                 )
                 is CalendarEntry.Missed -> DetailRow(
                     glyph = { MissedGlyph(LegendGlyph) },
                     headline = stringResource(R.string.calendar_missed),
                     supporting = stringResource(R.string.calendar_row_missed, time),
+                    action = RowAction(Icons.Filled.Delete, R.string.action_delete_entry) {
+                        onDeleteMissed(entry.log)
+                    },
                 )
                 is CalendarEntry.Upcoming -> DetailRow(
                     glyph = { UpcomingGlyph(LegendGlyph) },
@@ -352,9 +427,24 @@ private fun DayDetail(
     }
 }
 
+/** What tapping a saved entry does; the trailing icon says which. */
+private class RowAction(val icon: ImageVector, val label: Int, val run: () -> Unit)
+
 @Composable
-private fun DetailRow(glyph: @Composable () -> Unit, headline: String, supporting: String) {
+private fun DetailRow(
+    glyph: @Composable () -> Unit,
+    headline: String,
+    supporting: String,
+    action: RowAction? = null,
+) {
+    val label = action?.let { stringResource(it.label) }
     ListItem(
+        modifier = if (action != null) {
+            Modifier.clickable(onClickLabel = label, onClick = action.run)
+        } else {
+            Modifier
+        },
+        trailingContent = action?.let { { Icon(it.icon, contentDescription = null) } },
         leadingContent = glyph,
         headlineContent = { Text(headline, style = MaterialTheme.typography.bodyLarge) },
         supportingContent = {

@@ -44,6 +44,8 @@ import com.deeeelay.injectiontracker.ui.screens.calendar.CalendarScreen
 import com.deeeelay.injectiontracker.ui.screens.calendar.CalendarViewModel
 import com.deeeelay.injectiontracker.ui.screens.home.HomeScreen
 import com.deeeelay.injectiontracker.ui.screens.home.HomeViewModel
+import com.deeeelay.injectiontracker.ui.screens.logdone.EditLogScreen
+import com.deeeelay.injectiontracker.ui.screens.logdone.EditLogViewModel
 import com.deeeelay.injectiontracker.ui.screens.logdone.LogDoneScreen
 import com.deeeelay.injectiontracker.ui.screens.logdone.LogDoneViewModel
 import com.deeeelay.injectiontracker.ui.screens.regimen.EditRegimenScreen
@@ -59,6 +61,9 @@ private object Routes {
     const val Main = "main"
     const val LogDone = "log_done"
     const val EditRegimen = "edit_regimen"
+    const val LogIdArg = "logId"
+    const val EditLog = "edit_log/{$LogIdArg}"
+    fun editLog(id: String) = "edit_log/$id"
 }
 
 enum class MainTab { Home, Calendar, Settings }
@@ -90,6 +95,7 @@ fun InjectionTrackerNav(
                 remindersWanted = snapshot!!.dayBeforeEnabled || snapshot!!.atTimeEnabled,
                 onLogInjection = { navController.navigate(Routes.LogDone) },
                 onEditRegimen = { navController.navigate(Routes.EditRegimen) },
+                onEditLog = { id -> navController.navigate(Routes.editLog(id)) },
                 regimenUpdated = entry.savedStateHandle
                     .getStateFlow(RegimenUpdatedSnackbar.NAV_RESULT_KEY, false),
                 onRegimenUpdatedShown = {
@@ -100,6 +106,14 @@ fun InjectionTrackerNav(
         composable(Routes.LogDone) {
             val vm: LogDoneViewModel = viewModel(factory = factory)
             LogDoneScreen(viewModel = vm, onBack = { navController.popBackStack() })
+        }
+        composable(Routes.EditLog) { entry ->
+            val vm: EditLogViewModel = viewModel(factory = factory)
+            EditLogScreen(
+                viewModel = vm,
+                logId = entry.arguments?.getString(Routes.LogIdArg).orEmpty(),
+                onBack = { navController.popBackStack() },
+            )
         }
         composable(Routes.EditRegimen) {
             val vm: EditRegimenViewModel = viewModel(factory = factory)
@@ -124,6 +138,7 @@ private fun MainTabs(
     remindersWanted: Boolean,
     onLogInjection: () -> Unit,
     onEditRegimen: () -> Unit,
+    onEditLog: (String) -> Unit,
     regimenUpdated: StateFlow<Boolean>,
     onRegimenUpdatedShown: () -> Unit,
 ) {
@@ -133,6 +148,7 @@ private fun MainTabs(
     val showUpdated by regimenUpdated.collectAsStateWithLifecycle()
     val updatedMessage = stringResource(R.string.snackbar_regimen_updated)
     val missedMessage = stringResource(R.string.home_marked_missed)
+    val missedFailedMessage = stringResource(R.string.home_missed_failed)
     fun showTabSnackbar(message: String) {
         scope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()
@@ -162,11 +178,12 @@ private fun MainTabs(
                         onLogInjection = onLogInjection,
                         onEditRegimen = onEditRegimen,
                         onMissedLogged = { showTabSnackbar(missedMessage) },
+                        onMissedFailed = { showTabSnackbar(missedFailedMessage) },
                     )
                 }
                 MainTab.Calendar -> {
                     val vm: CalendarViewModel = viewModel(factory = factory)
-                    CalendarScreen(viewModel = vm)
+                    CalendarScreen(viewModel = vm, onEditLog = onEditLog)
                 }
                 MainTab.Settings -> {
                     val vm: SettingsViewModel = viewModel(factory = factory)
