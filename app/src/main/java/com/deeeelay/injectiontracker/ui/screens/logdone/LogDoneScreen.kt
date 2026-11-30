@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.deeeelay.injectiontracker.R
-import com.deeeelay.injectiontracker.ui.components.SaveFailedToast
+import com.deeeelay.injectiontracker.ui.components.SaveFailedSnackbarHost
 import com.deeeelay.injectiontracker.domain.InjectionSite
 import com.deeeelay.injectiontracker.domain.ZoneReadout
 import com.deeeelay.injectiontracker.ui.components.DateTimeFields
@@ -78,7 +78,6 @@ fun LogDoneScreen(
     LaunchedEffect(state.saved) {
         if (state.saved) onBack()
     }
-    SaveFailedToast(state.saveFailed, onShown = viewModel::clearSaveFailed)
     LogDoneContent(
         state = state,
         onBack = onBack,
@@ -87,6 +86,7 @@ fun LogDoneScreen(
         onSiteSelected = viewModel::selectSite,
         onSave = viewModel::save,
         maxDate = viewModel.today(),
+        snackbarHost = { SaveFailedSnackbarHost(state.saveFailed, onShown = viewModel::clearSaveFailed) },
     )
 }
 
@@ -102,8 +102,10 @@ fun LogDoneContent(
     zone: ZoneId = ZoneId.systemDefault(),
     scrollState: ScrollState = rememberScrollState(),
     maxDate: LocalDate? = null,
+    snackbarHost: @Composable () -> Unit = {},
 ) {
     Scaffold(
+        snackbarHost = snackbarHost,
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.log_done_title)) },

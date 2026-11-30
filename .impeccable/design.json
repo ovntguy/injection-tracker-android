@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:46:53+00:00",
+  "title": "Design System: Injection Tracker",
+  "extensions": {
+    "colorMeta": {
+      "action-violet": {
+        "role": "primary",
+        "displayName": "Action Violet",
+        "canonical": "#6750A4",
+        "tonalRamp": [
+          "#21005D",
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF"
+        ]
+      },
+      "on-action-violet": {
+        "role": "primary",
+        "displayName": "On Action Violet",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#21005D",
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF"
+        ]
+      },
+      "violet-wash": {
+        "role": "primary",
+        "displayName": "Violet Wash",
+        "canonical": "#EADDFF",
+        "tonalRamp": [
+          "#21005D",
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF"
+        ]
+      },
+      "on-violet-wash": {
+        "role": "primary",
+        "displayName": "On Violet Wash",
+        "canonical": "#21005D",
+        "tonalRamp": [
+          "#21005D",
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF"
+        ]
+      },
+      "lilac-indicator": {
+        "role": "secondary",
+        "displayName": "Lilac Indicator",
+        "canonical": "#E8DEF8",
+        "tonalRamp": [
+          "#1D192B",
+          "#332D41",
+          "#4A4458",
+          "#625B71",
+          "#7A7289",
+          "#958DA5",
+          "#CCC2DC",
+          "#E8DEF8"
+        ]
+      },
+      "on-lilac-indicator": {
+        "role": "secondary",
+        "displayName": "On Lilac Indicator",
+        "canonical": "#1D192B",
+        "tonalRamp": [
+          "#1D192B",
+          "#332D41",
+          "#4A4458",
+          "#625B71",
+          "#7A7289",
+          "#958DA5",
+          "#CCC2DC",
+          "#E8DEF8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FEF7FF",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1D1B20",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#49454F",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "card-tint": {
+        "role": "neutral",
+        "displayName": "Card Tint",
+        "canonical": "#F7F2FA",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "nav-tint": {
+        "role": "neutral",
+        "displayName": "Nav Tint",
+        "canonical": "#F3EDF7",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#79747E",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "outline-faint": {
+        "role": "neutral",
+        "displayName": "Outline Faint",
+        "canonical": "#CAC4D0",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "alert-red": {
+        "role": "tertiary",
+        "displayName": "Alert Red",
+        "canonical": "#B3261E",
+        "tonalRamp": [
+          "#410E0B",
+          "#601410",
+          "#8C1D18",
+          "#B3261E",
+          "#DC362E",
+          "#E46962",
+          "#F2B8B5",
+          "#F9DEDC"
+        ]
+      },
+      "alert-wash": {
+        "role": "tertiary",
+        "displayName": "Alert Wash",
+        "canonical": "#F9DEDC",
+        "tonalRamp": [
+          "#410E0B",
+          "#601410",
+          "#8C1D18",
+          "#B3261E",
+          "#DC362E",
+          "#E46962",
+          "#F2B8B5",
+          "#F9DEDC"
+        ]
+      },
+      "on-alert-wash": {
+        "role": "tertiary",
+        "displayName": "On Alert Wash",
+        "canonical": "#410E0B",
+        "tonalRamp": [
+          "#410E0B",
+          "#601410",
+          "#8C1D18",
+          "#B3261E",
+          "#DC362E",
+          "#E46962",
+          "#F2B8B5",
+          "#F9DEDC"
+        ]
+      },
+      "inverse-surface": {
+        "role": "neutral",
+        "displayName": "Inverse Surface",
+        "canonical": "#322F35",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "inverse-ink": {
+        "role": "neutral",
+        "displayName": "Inverse Ink",
+        "canonical": "#F5EFF7",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "dark-action-violet": {
+        "role": "primary",
+        "displayName": "Dark Action Violet",
+        "canonical": "#D0BCFF",
+        "tonalRamp": [
+          "#21005D",
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF"
+        ]
+      },
+      "dark-on-action-violet": {
+        "role": "primary",
+        "displayName": "Dark On Action Violet",
+        "canonical": "#381E72",
+        "tonalRamp": [
+          "#21005D",
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF"
+        ]
+      },
+      "dark-violet-wash": {
+        "role": "primary",
+        "displayName": "Dark Violet Wash",
+        "canonical": "#4F378B",
+        "tonalRamp": [
+          "#21005D",
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF"
+        ]
+      },
+      "dark-on-violet-wash": {
+        "role": "primary",
+        "displayName": "Dark On Violet Wash",
+        "canonical": "#EADDFF",
+        "tonalRamp": [
+          "#21005D",
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF"
+        ]
+      },
+      "dark-lilac-indicator": {
+        "role": "secondary",
+        "displayName": "Dark Lilac Indicator",
+        "canonical": "#4A4458",
+        "tonalRamp": [
+          "#1D192B",
+          "#332D41",
+          "#4A4458",
+          "#625B71",
+          "#7A7289",
+          "#958DA5",
+          "#CCC2DC",
+          "#E8DEF8"
+        ]
+      },
+      "dark-on-lilac-indicator": {
+        "role": "secondary",
+        "displayName": "Dark On Lilac Indicator",
+        "canonical": "#E8DEF8",
+        "tonalRamp": [
+          "#1D192B",
+          "#332D41",
+          "#4A4458",
+          "#625B71",
+          "#7A7289",
+          "#958DA5",
+          "#CCC2DC",
+          "#E8DEF8"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Dark Paper",
+        "canonical": "#141218",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark Ink",
+        "canonical": "#E6E0E9",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "dark-ink-soft": {
+        "role": "neutral",
+        "displayName": "Dark Ink Soft",
+        "canonical": "#CAC4D0",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "dark-card-tint": {
+        "role": "neutral",
+        "displayName": "Dark Card Tint",
+        "canonical": "#1D1B20",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "dark-nav-tint": {
+        "role": "neutral",
+        "displayName": "Dark Nav Tint",
+        "canonical": "#211F26",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "dark-outline": {
+        "role": "neutral",
+        "displayName": "Dark Outline",
+        "canonical": "#938F99",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "dark-outline-faint": {
+        "role": "neutral",
+        "displayName": "Dark Outline Faint",
+        "canonical": "#49454F",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "dark-alert-red": {
+        "role": "tertiary",
+        "displayName": "Dark Alert Red",
+        "canonical": "#F2B8B5",
+        "tonalRamp": [
+          "#410E0B",
+          "#601410",
+          "#8C1D18",
+          "#B3261E",
+          "#DC362E",
+          "#E46962",
+          "#F2B8B5",
+          "#F9DEDC"
+        ]
+      },
+      "dark-alert-wash": {
+        "role": "tertiary",
+        "displayName": "Dark Alert Wash",
+        "canonical": "#8C1D18",
+        "tonalRamp": [
+          "#410E0B",
+          "#601410",
+          "#8C1D18",
+          "#B3261E",
+          "#DC362E",
+          "#E46962",
+          "#F2B8B5",
+          "#F9DEDC"
+        ]
+      },
+      "dark-on-alert-wash": {
+        "role": "tertiary",
+        "displayName": "Dark On Alert Wash",
+        "canonical": "#F9DEDC",
+        "tonalRamp": [
+          "#410E0B",
+          "#601410",
+          "#8C1D18",
+          "#B3261E",
+          "#DC362E",
+          "#E46962",
+          "#F2B8B5",
+          "#F9DEDC"
+        ]
+      },
+      "dark-inverse-surface": {
+        "role": "neutral",
+        "displayName": "Dark Inverse Surface",
+        "canonical": "#E6E0E9",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "dark-inverse-ink": {
+        "role": "neutral",
+        "displayName": "Dark Inverse Ink",
+        "canonical": "#322F35",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      },
+      "figure-line": {
+        "role": "neutral",
+        "displayName": "Figure Line",
+        "canonical": "#79747E",
+        "tonalRamp": [
+          "#141218",
+          "#1D1B20",
+          "#322F35",
+          "#49454F",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#F7F2FA"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Next shot due date and time on Home."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "Medicine name, month and screen titles."
+      },
+      "title-medium": {
+        "displayName": "Title Medium",
+        "purpose": "Time until the next shot, site name, zone readout."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Next shot label and small section headings."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Dose line and row headlines."
+      },
+      "body-medium": {
+        "displayName": "Body Medium",
+        "purpose": "Supporting lines."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Inline errors and the last-time line."
+      },
+      "label-large": {
+        "displayName": "Label Large",
+        "purpose": "Buttons and section labels."
+      },
+      "label-medium": {
+        "displayName": "Label Medium",
+        "purpose": "Calendar legend."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a screen.",
+      "html": "<button class=\"ds-btn\">Log injection</button>",
+      "css": ".ds-btn{font-family:Roboto,sans-serif;font-size:14px;font-weight:500;height:40px;border-radius:9999px;padding:0 24px;cursor:pointer;background:#6750A4;color:#fff;border:0}.ds-btn:hover{box-shadow:inset 0 0 0 40px rgba(255,255,255,.08)}.ds-btn:focus-visible{outline:2px solid #6750A4;outline-offset:2px}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "The second action.",
+      "html": "<button class=\"ds-btn-o\">Mark as missed</button>",
+      "css": ".ds-btn-o{font-family:Roboto,sans-serif;font-size:14px;font-weight:500;height:40px;border-radius:9999px;padding:0 24px;cursor:pointer;background:transparent;color:#6750A4;border:1px solid #79747E}.ds-btn-o:hover{background:rgba(103,80,164,.08)}.ds-btn-o:focus-visible{outline:2px solid #6750A4;outline-offset:2px}"
+    },
+    {
+      "name": "Next Shot Card",
+      "kind": "card",
+      "refersTo": "card-next-shot",
+      "description": "The app's lead element: when the next shot is due.",
+      "html": "<div class=\"ds-next\"><span class=\"ds-next-l\">Next shot</span><strong>Nov 21 · 5:50 PM</strong><span class=\"ds-next-r\">in 7 days</span></div>",
+      "css": ".ds-next{font-family:Roboto,sans-serif;background:#F7F2FA;color:#1D1B20;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}.ds-next-l{font-size:14px;font-weight:500;color:#49454F}.ds-next strong{font-size:28px;font-weight:600}.ds-next-r{font-size:16px;font-weight:500;color:#49454F}"
+    },
+    {
+      "name": "Outlined Field",
+      "kind": "input",
+      "refersTo": "field-outlined",
+      "description": "Text and date inputs.",
+      "html": "<label class=\"ds-field\"><span>Dosage</span><input value=\"\"></label>",
+      "css": ".ds-field{font-family:Roboto,sans-serif;display:flex;flex-direction:column;font-size:12px;color:#49454F;gap:4px}.ds-field input{height:56px;border:1px solid #79747E;border-radius:4px;background:transparent;padding:0 16px;font-size:16px;color:#1D1B20}.ds-field input:focus-visible{outline:2px solid #6750A4;outline-offset:-2px}"
+    },
+    {
+      "name": "Bottom Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-indicator",
+      "description": "The selected destination.",
+      "html": "<button class=\"ds-nav\"><span class=\"ds-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/></svg></span><span>Home</span></button>",
+      "css": ".ds-nav{font-family:Roboto,sans-serif;background:#F3EDF7;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 24px;font-size:12px;font-weight:500;color:#1D1B20}.ds-pill{width:64px;height:32px;border-radius:9999px;background:#E8DEF8;color:#1D192B;display:grid;place-items:center}.ds-nav:focus-visible{outline:2px solid #6750A4}"
+    },
+    {
+      "name": "Calendar Day, Selected",
+      "kind": "custom",
+      "refersTo": "calendar-day-selected",
+      "description": "Selected day with Done and Missed shapes.",
+      "html": "<div class=\"ds-day\"><span class=\"ds-num\">7</span><span class=\"ds-marks\"><i class=\"ds-done\"></i><i class=\"ds-miss\"></i></span></div>",
+      "css": ".ds-day{font-family:Roboto,sans-serif;display:inline-flex;flex-direction:column;align-items:center;gap:2px}.ds-num{width:40px;height:40px;border-radius:9999px;background:#EADDFF;color:#21005D;display:grid;place-items:center;font-size:14px}.ds-marks{display:flex;gap:2px;align-items:center}.ds-done{width:8px;height:8px;border-radius:9999px;background:#6750A4}.ds-miss{width:6px;height:6px;background:#B3261E;transform:rotate(45deg)}"
+    },
+    {
+      "name": "Zone Markers",
+      "kind": "custom",
+      "refersTo": "zone-selected",
+      "description": "Resting, last-used and selected body zones.",
+      "html": "<div class=\"ds-zones\"><i class=\"ds-rest\"></i><i class=\"ds-last\"></i><i class=\"ds-sel\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z\"/></svg></i></div>",
+      "css": ".ds-zones{display:flex;gap:16px;align-items:center}.ds-zones i{display:grid;place-items:center;border-radius:9999px}.ds-rest{width:11px;height:11px;border:1.5px solid #49454F}.ds-last{width:11px;height:11px;border:1.5px solid #79747E;background:radial-gradient(circle,#49454F 0 3px,transparent 3.5px)}.ds-sel{width:20px;height:20px;background:#6750A4;color:#fff;box-shadow:0 0 0 2px #FEF7FF}"
+    },
+    {
+      "name": "Snackbar",
+      "kind": "custom",
+      "refersTo": "snackbar",
+      "description": "Short confirmation after a change.",
+      "html": "<div class=\"ds-snack\">Regimen updated</div>",
+      "css": ".ds-snack{font-family:Roboto,sans-serif;background:#322F35;color:#F5EFF7;border-radius:4px;padding:14px 16px;font-size:14px;box-shadow:0 3px 8px rgba(0,0,0,.2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dose Clock",
+    "overview": "Everything is organized around when the next shot is due. The due date, how far away it is and whether it is overdue should be the easiest things to find. Site history, the calendar and settings support that one question.\n\nThe voice is warm and supportive, and still simple. The app is native Material 3 with stock Android controls, generous space and easy tap targets. Depth is flat: soft tints and spacing separate things. It follows the system light or dark setting, and dynamic (wallpaper) color is off.\n\nOn Home the due date and time is the largest text, and how far away it is sits one step above supporting text. Most copy is short and factual; make it warmer when an area is next changed, without changing what it says about dosing.",
+    "keyCharacteristics": [
+      "The next shot leads; everything else supports it.",
+      "Stock Material 3 controls, themed from one violet seed.",
+      "Flat surfaces, soft tints, roomy spacing.",
+      "Light and dark are equal; both ship.",
+      "No gamification, no alarm styling."
+    ],
+    "rules": [
+      {
+        "name": "The Held-Back Red Rule",
+        "body": "Red means overdue, missed, an error, or reminders that cannot fire. Nothing else is red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Roles Only Rule",
+        "body": "Screens take color from Material color roles. Raw color values live in the theme and the drawables, so light and dark both resolve.",
+        "section": "colors"
+      },
+      {
+        "name": "The Type Role Rule",
+        "body": "Text takes a Material type role. Do not set sizes screen by screen.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Added Shadow Rule",
+        "body": "Do not add shadows to cards or buttons. Use tint and space.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the next shot the easiest thing to find on any screen that shows it.",
+      "**Do** write warm, simple copy that says what happens next.",
+      "**Do** use stock Material 3 components with touch targets of at least 48dp.",
+      "**Do** check every visual change in both light and dark.",
+      "**Do** pair status color with a shape or words.",
+      "**Do** separate content with spacing and tint."
+    ],
+    "donts": [
+      "**Don't** add streaks, badges, confetti or scores.",
+      "**Don't** use alarming styling: no heavy red or urgent warnings beyond overdue and errors.",
+      "**Don't** add shadows to cards or buttons.",
+      "**Don't** put raw color values in screen code.",
+      "**Don't** change zone positions or left and right naming without asking first."
+    ]
+  }
+}

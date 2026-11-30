@@ -194,7 +194,7 @@ fun HomeContent(
             .fillMaxSize()
             .padding(horizontal = 24.dp, vertical = 16.dp),
         top = {
-            Text(state.medicineName, style = MaterialTheme.typography.headlineMedium)
+            Text(state.medicineName, style = MaterialTheme.typography.titleLarge)
             Text(
                 text = stringResource(
                     R.string.home_dose_frequency,
@@ -319,17 +319,17 @@ internal fun NextShotCard(due: Instant, now: Instant, zone: ZoneId) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(R.string.home_next_shot),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = Formatters.heroDateTime(due, zone),
-                style = MaterialTheme.typography.titleLarge,
+                text = Formatters.heroDateTime(due, now, zone),
+                style = MaterialTheme.typography.headlineMedium,
             )
             val relative = NextShotRelative.of(due, now, zone)
             Text(
                 text = nextShotRelativeText(relative),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.titleMedium,
                 color = if (relative.overdue) {
                     MaterialTheme.colorScheme.error
                 } else {

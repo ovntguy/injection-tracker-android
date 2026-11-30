@@ -32,10 +32,10 @@
 
     <string name="home_next_shot">Next shot</string>
     <string name="home_last_site">Last site</string>
-    <string name="home_no_shots_yet">No shots logged yet</string>
+    <string name="home_no_shots_yet">Your first logged shot will show here</string>
     <string name="home_last_site_description">Last site: %1$s, %2$s</string>
     <string name="home_marked_missed">Marked missed · schedule updated</string>
-    <string name="home_notif_denied">Notifications are off. Reminders won’t fire until you allow them.</string>
+    <string name="home_notif_denied">Notifications are off. Turn them on to get your shot reminders.</string>
     <string name="home_dose_frequency">%1$s · %2$s</string>
 
     <string name="log_done_title">Log injection</string>
