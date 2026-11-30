@@ -33,7 +33,7 @@ class ZonesJsonLockTest {
 
     @Test
     fun enumMirrorsMainCenters() {
-        assertThat(InjectionSite.entries.map { Triple(it.zoneId, it.viewportX, it.viewportY) })
+        assertThat(InjectionSite.ART_ZONES.map { Triple(it.zoneId, it.viewportX, it.viewportY) })
             .containsExactlyElementsIn(MAIN_ZONES)
     }
 

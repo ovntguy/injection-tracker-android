@@ -26,8 +26,8 @@ class ZoneReadoutTest {
             "left_upper_thigh_mid" to "Left thigh, mid",
             "left_upper_thigh_distal" to "Left thigh, lower",
         )
-        assertThat(InjectionSite.entries.map { it.zoneId }).containsExactlyElementsIn(expected.keys)
-        InjectionSite.entries.forEach { site ->
+        assertThat(InjectionSite.ART_ZONES.map { it.zoneId }).containsExactlyElementsIn(expected.keys)
+        InjectionSite.ART_ZONES.forEach { site ->
             assertThat(ZoneReadout.label(site)).isEqualTo(expected.getValue(site.zoneId))
         }
     }

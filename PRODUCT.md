@@ -42,7 +42,7 @@ Must keep (confirmed by the owner):
 
 Current behavior:
 
-- The Log screen offers 12 injection zones on a front-facing body figure zoomed from the lower abdomen to the knees: three bands each on both abdomen sides and both upper thighs. Six upper-arm zones remain defined (18 in all) so that earlier entries still display. Zone ids and positions are pinned in `app/src/main/assets/silhouette_zones.json` and by tests. The owner did not list the zones among the design must-keeps, so changing them is a decision to raise with the owner first.
+- The Log screen shows a front-facing body figure zoomed from the lower abdomen to the knees. The abdomen has three bands on each side, picked on that view. Tapping a thigh enlarges it, with 15 spots in 5 rows of outer, middle and inner, laid out by the owner (the left mirrors the right). Spots are not drawn until used (owner decision). The 18 original zones remain defined so that earlier entries still display; the six abdomen ones are the only ones still offered. Their ids and positions are pinned in `app/src/main/assets/silhouette_zones.json`, the thigh spots in `InjectionSite.kt`, all with tests. The owner did not list the zones among the design must-keeps, so changing them is a decision to raise with the owner first.
 - A shot cannot be logged at a future time.
 - From the Calendar a logged shot can be edited (date, time, site) or deleted, and a miss can be deleted.
 - Not present: export, heatmap, back-body map, watch or iOS client, multiple medications.

@@ -6,7 +6,7 @@ import org.junit.Test
 class InjectionSiteTest {
     @Test
     fun lockedZoneCountIs18() {
-        assertThat(InjectionSite.entries).hasSize(InjectionSite.ZONE_COUNT)
+        assertThat(InjectionSite.ART_ZONES).hasSize(InjectionSite.ZONE_COUNT)
         assertThat(InjectionSite.ZONE_COUNT).isEqualTo(18)
     }
 

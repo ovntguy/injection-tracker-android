@@ -14,6 +14,10 @@ object ZoneReadout {
             "left" -> "Left"
             else -> error("Unknown side in ${site.zoneId}")
         }
+        // Thigh spots: "right_thigh_row2_outer" -> "Right thigh, row 2, outer".
+        if (parts.size == 4 && parts[2].startsWith("row")) {
+            return "$side thigh, row ${parts[2].removePrefix("row")}, ${parts[3]}"
+        }
         val band = when (parts.last()) {
             "proximal" -> "upper"
             "mid" -> "mid"

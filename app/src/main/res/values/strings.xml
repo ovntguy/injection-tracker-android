@@ -40,12 +40,17 @@
     <string name="home_missed_failed">Couldn’t mark it missed. Please try again.</string>
 
     <string name="log_done_title">Log injection</string>
-    <string name="log_done_tap_site">Tap where you injected</string>
+    <string name="log_done_tap_site">Tap your abdomen, or a thigh to enlarge it</string>
+    <string name="log_done_tap_spot">Tap where you injected</string>
+    <string name="log_thigh_right">Right thigh</string>
+    <string name="log_thigh_left">Left thigh</string>
+    <string name="log_full_view">Full view</string>
+    <string name="log_enlarge_thigh">Enlarge %1$s</string>
     <string name="error_save_failed">Couldn\'t save. Please try again.</string>
     <string name="log_done_future_error">That time is in the future. Pick a time up to now.</string>
     <string name="silhouette_side_right">R</string>
     <string name="silhouette_side_left">L</string>
-    <string name="log_readout_empty">Tap a spot on the figure</string>
+    <string name="log_readout_empty">No spot picked yet</string>
     <string name="log_readout_last_time">Last time: %1$s · %2$s</string>
 
     <string name="missed_title">Mark as missed?</string>

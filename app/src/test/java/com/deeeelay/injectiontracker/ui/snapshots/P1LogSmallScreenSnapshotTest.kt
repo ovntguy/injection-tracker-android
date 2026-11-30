@@ -46,10 +46,10 @@ class P1LogSmallScreenSnapshotTest(private val night: Boolean) {
     private val beforeTap = LogDoneState(
         date = LocalDate.of(2026, 11, 14),
         time = LocalTime.of(9, 8),
-        lastSite = InjectionSite.RIGHT_UPPER_THIGH_PROXIMAL,
+        lastSite = InjectionSite.RIGHT_THIGH_ROW1_INNER,
         lastSiteAt = ZonedDateTime.of(2026, 11, 7, 17, 50, 0, 0, zone).toInstant(),
     )
-    private val afterTap = beforeTap.copy(site = InjectionSite.RIGHT_UPPER_THIGH_MID)
+    private val afterTap = beforeTap.copy(site = InjectionSite.RIGHT_THIGH_ROW3_MIDDLE)
 
     /** [atBottom] starts the scroll past the end; ScrollState clamps it to maxValue on layout. */
     private fun shot(name: String, state: LogDoneState, atBottom: Boolean) =

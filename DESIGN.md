@@ -286,7 +286,7 @@ Familiar and roomy: stock Android controls with generous space and easy tap targ
 - A failed save shows a long snackbar on the form, kept above the keyboard.
 
 ### Body Figure
-- A front-facing outline. Log shows it zoomed, without the arms, and offers 12 zones (abdomen and thighs) whose centers are at least 48dp apart; short screens scroll instead of shrinking it. Zones are not drawn until used, so no rings clutter the figure: the last-used zone is a 10dp solid dot, a tap within 52dp selects the nearest zone, and the selection is a 20dp violet disc with a check and a surface-colored halo. Home shows the whole body and only the last site, as a 16dp ringed dot. The six upper-arm zones are no longer offered, but entries saved with them still display.
+- A front-facing outline. Log shows it zoomed, without the arms. The six abdomen zones are picked on that overview; tapping a thigh replaces it with that thigh enlarged, with its name, a Full view button and 15 spots, and hides the date and time fields. System back returns to the overview. Spot centers are at least 48dp apart in either view; short screens scroll instead of shrinking. Zones are not drawn until used, so no rings clutter the figure: the last-used zone is a 10dp solid dot, a tap within 52dp selects the nearest zone, and the selection is a 20dp violet disc with a check and a surface-colored halo. Home shows the whole body and only the last site, as a 16dp ringed dot. The upper-arm zones and the old three-band thigh zones are no longer offered, but entries saved with them still display.
 - Night drawables exist alongside the day ones with the same line color. R is the screen's left side and L is its right.
 
 ### Calendar Day

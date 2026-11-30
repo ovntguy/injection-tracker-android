@@ -1,5 +1,6 @@
 package com.deeeelay.injectiontracker.ui.silhouette
 
+import com.deeeelay.injectiontracker.domain.BodySide
 import com.deeeelay.injectiontracker.domain.InjectionSite
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -26,8 +27,8 @@ class SilhouetteDrawableTest {
 
     @Test
     fun everyZoneHasDisplayAndSelectDrawableNames() {
-        assertThat(InjectionSite.entries).hasSize(18)
-        InjectionSite.entries.forEach { site ->
+        assertThat(InjectionSite.ART_ZONES).hasSize(18)
+        InjectionSite.ART_ZONES.forEach { site ->
             val zone = site.zoneId
             assertThat(silhouetteDrawableName(SilhouetteMode.Display, site))
                 .isEqualTo("silhouette_display_$zone")
@@ -42,7 +43,7 @@ class SilhouetteDrawableTest {
         val names = buildList {
             add("silhouette_display_empty.xml")
             add("silhouette_select_unselected.xml")
-            InjectionSite.entries.forEach { site ->
+            InjectionSite.ART_ZONES.forEach { site ->
                 add("silhouette_display_${site.zoneId}.xml")
                 add("silhouette_select_${site.zoneId}.xml")
             }
@@ -81,7 +82,7 @@ class SilhouetteDrawableTest {
     @Test
     fun zoneDotsUseLockedV2Centers() {
         val dir = drawableDir()
-        InjectionSite.entries.forEach { site ->
+        InjectionSite.ART_ZONES.forEach { site ->
             val display = File(dir, "silhouette_display_${site.zoneId}.xml").readText()
             val select = File(dir, "silhouette_select_${site.zoneId}.xml").readText()
             // Visual 2026-11-14 art: solid r=2.0 dots at the locked centers (legacy files, unwired).
@@ -187,6 +188,22 @@ class SilhouetteDrawableTest {
         val crop = ZoneGeometry.LOG_CROP
         zoomed.filter { (_, y) -> y in crop.y..(crop.y + crop.height) }.forEach { (x, _) ->
             assertThat(x).isIn(com.google.common.collect.Range.open(crop.x, crop.x + crop.width))
+        }
+    }
+
+    @Test
+    fun thighArtIsTheLogOutlineCroppedToTheThighWindow() {
+        val outline = Regex("""android:name="body_outline"\s+android:pathData="([^"]+)"""")
+        val log = outline.find(File(drawableDir(), "silhouette_log_zoomed.xml").readText())!!.groupValues[1]
+        BodySide.entries.forEach { side ->
+            val text = File(drawableDir(), "silhouette_log_thigh_${side.name.lowercase()}.xml").readText()
+            assertThat(outline.find(text)!!.groupValues[1]).isEqualTo(log)
+            val crop = ZoneGeometry.thighCrop(side)
+            fun number(name: String) = Regex("""android:$name="(-?[0-9.]+)""").find(text)!!.groupValues[1].toFloat()
+            assertThat(number("viewportWidth")).isEqualTo(crop.width)
+            assertThat(number("viewportHeight")).isEqualTo(crop.height)
+            assertThat(number("translateX")).isEqualTo(-crop.x)
+            assertThat(number("translateY")).isEqualTo(-crop.y)
         }
     }
 
