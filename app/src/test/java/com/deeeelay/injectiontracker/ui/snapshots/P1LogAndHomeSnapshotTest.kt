@@ -58,15 +58,15 @@ class P1LogAndHomeSnapshotTest(private val night: Boolean) {
     @Test
     fun logRestWithLastSite() = log(
         "rest_last_site",
-        base.copy(lastSite = InjectionSite.RIGHT_UPPER_THIGH_PROXIMAL, lastSiteAt = lastAt),
+        base.copy(lastSite = InjectionSite.RIGHT_THIGH_ROW1_INNER, lastSiteAt = lastAt),
     )
 
     @Test
     fun logSelected() = log(
         "selected",
         base.copy(
-            site = InjectionSite.RIGHT_UPPER_THIGH_MID,
-            lastSite = InjectionSite.RIGHT_UPPER_THIGH_PROXIMAL,
+            site = InjectionSite.RIGHT_THIGH_ROW3_MIDDLE,
+            lastSite = InjectionSite.RIGHT_THIGH_ROW1_INNER,
             lastSiteAt = lastAt,
         ),
     )
@@ -92,7 +92,7 @@ class P1LogAndHomeSnapshotTest(private val night: Boolean) {
                         dosage = "25mg/0.5mL",
                         frequency = Frequency.EVERY_OTHER_WEEK,
                         nextInjectionAt = ZonedDateTime.of(2026, 11, 21, 17, 50, 0, 0, zone).toInstant(),
-                        lastSite = InjectionSite.RIGHT_UPPER_THIGH_MID,
+                        lastSite = InjectionSite.RIGHT_THIGH_ROW3_MIDDLE,
                         lastSiteAt = lastAt,
                     ),
                     remindersWanted = false,

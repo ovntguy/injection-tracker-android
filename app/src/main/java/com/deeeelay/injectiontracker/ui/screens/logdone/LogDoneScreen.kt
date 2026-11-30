@@ -1,5 +1,7 @@
 package com.deeeelay.injectiontracker.ui.screens.logdone
 
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
@@ -34,10 +36,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
@@ -47,6 +54,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.deeeelay.injectiontracker.R
+import com.deeeelay.injectiontracker.domain.BodySide
 import com.deeeelay.injectiontracker.ui.components.SaveFailedSnackbarHost
 import com.deeeelay.injectiontracker.domain.InjectionSite
 import com.deeeelay.injectiontracker.domain.ZoneReadout
@@ -54,6 +62,8 @@ import com.deeeelay.injectiontracker.ui.components.DateTimeFields
 import com.deeeelay.injectiontracker.ui.silhouette.InjectionSilhouette
 import com.deeeelay.injectiontracker.ui.silhouette.SilhouetteMode
 import com.deeeelay.injectiontracker.ui.silhouette.ZoneGeometry
+import com.deeeelay.injectiontracker.ui.silhouette.thighName
+import kotlinx.coroutines.launch
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.LocalDate
@@ -106,7 +116,19 @@ fun LogDoneContent(
     title: String = stringResource(R.string.log_done_title),
     saveLabel: String = stringResource(R.string.action_save_log),
     actions: @Composable RowScope.() -> Unit = {},
+    initialThigh: BodySide? = null,
 ) {
+    // The enlarged thigh in view, or null for the overview.
+    var thigh by rememberSaveable { mutableStateOf(initialThigh) }
+    val scope = rememberCoroutineScope()
+    fun show(side: BodySide?) {
+        thigh = side
+        scope.launch { scrollState.scrollTo(0) }
+    }
+    // Screenshot tests have no back dispatcher.
+    if (LocalOnBackPressedDispatcherOwner.current != null) {
+        BackHandler(enabled = thigh != null) { show(null) }
+    }
     Scaffold(
         snackbarHost = snackbarHost,
         topBar = {
@@ -114,7 +136,7 @@ fun LogDoneContent(
                 title = { Text(title) },
                 actions = actions,
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = { if (thigh != null) show(null) else onBack() }) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.action_back),
@@ -148,13 +170,16 @@ fun LogDoneContent(
                     .padding(horizontal = ScreenPadding),
                 top = {
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        DateTimeFields(
-                            date = state.date,
-                            time = state.time,
-                            onDateChange = onDateChange,
-                            onTimeChange = onTimeChange,
-                            maxDate = maxDate,
-                        )
+                        // The enlarged thigh takes the date fields' room.
+                        if (thigh == null) {
+                            DateTimeFields(
+                                date = state.date,
+                                time = state.time,
+                                onDateChange = onDateChange,
+                                onTimeChange = onTimeChange,
+                                maxDate = maxDate,
+                            )
+                        }
                         if (state.inFuture) {
                             Text(
                                 stringResource(R.string.log_done_future_error),
@@ -162,15 +187,35 @@ fun LogDoneContent(
                                 color = MaterialTheme.colorScheme.error,
                             )
                         }
-                        Text(
-                            stringResource(R.string.log_done_tap_site),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
+                        val zoomed = thigh
+                        if (zoomed == null) {
+                            Text(
+                                stringResource(R.string.log_done_tap_site),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                        } else {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        stringResource(thighName(zoomed)),
+                                        style = MaterialTheme.typography.titleMedium,
+                                    )
+                                    Text(
+                                        stringResource(R.string.log_done_tap_spot),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                TextButton(onClick = { show(null) }) {
+                                    Text(stringResource(R.string.log_full_view))
+                                }
+                            }
+                        }
                     }
                 },
                 figure = { availableHeight ->
-                    val scale = ZoneGeometry.logFigureScale(availableHeight.value, figureMaxWidth.value)
-                    val crop = ZoneGeometry.LOG_CROP
+                    val scale = ZoneGeometry.logFigureScale(availableHeight.value, figureMaxWidth.value, thigh)
+                    val crop = thigh?.let(ZoneGeometry::thighCrop) ?: ZoneGeometry.LOG_CROP
                     InjectionSilhouette(
                         modifier = Modifier.size(
                             width = (crop.width * scale).dp + HitPadding * 2,
@@ -182,6 +227,8 @@ fun LogDoneContent(
                         lastSite = state.lastSite,
                         hitPadding = HitPadding,
                         onSiteSelected = onSiteSelected,
+                        thighZoom = thigh,
+                        onThighSelected = ::show,
                     )
                 },
                 // The figure's 16 dp hit padding is the gap above the pinned bar.

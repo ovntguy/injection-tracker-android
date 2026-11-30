@@ -25,7 +25,7 @@ Scheduling counts from what actually happened: the next dose is set from the tim
 - Setup happens once: medicine name, free-text dosage, frequency, start date and time.
 - Recurring use: a day-before reminder and an at-time reminder, then logging the shot with its time and a body site.
 - Supporting views: a calendar of done and missed logs plus the next upcoming shot, and settings for reminders and the regimen.
-- Reminders are local Android alarms and notifications, restored after reboot.
+- Reminders are local Android alarms and notifications, restored after reboot. Their text names no medicine or dose, because it can show on a locked phone (owner decision).
 
 ## Capabilities and Constraints
 
@@ -42,12 +42,12 @@ Must keep (confirmed by the owner):
 
 Current behavior:
 
-- The Log screen offers 12 injection zones on a front-facing body figure zoomed from the lower abdomen to the knees: three bands each on both abdomen sides and both upper thighs. Six upper-arm zones remain defined (18 in all) so that earlier entries still display. Zone ids and positions are pinned in `app/src/main/assets/silhouette_zones.json` and by tests. The owner did not list the zones among the design must-keeps, so changing them is a decision to raise with the owner first.
+- The Log screen shows a front-facing body figure zoomed from the lower abdomen to the knees. The abdomen has three bands on each side, picked on that view. Tapping a thigh enlarges it, with 15 spots in 5 rows of outer, middle and inner, laid out by the owner (the left mirrors the right). Spots are not drawn until used (owner decision). The 18 original zones remain defined so that earlier entries still display; the six abdomen ones are the only ones still offered. Their ids and positions are pinned in `app/src/main/assets/silhouette_zones.json`, the thigh spots in `InjectionSite.kt`, all with tests. The owner did not list the zones among the design must-keeps, so changing them is a decision to raise with the owner first.
 - A shot cannot be logged at a future time.
 - From the Calendar a logged shot can be edited (date, time, site) or deleted, and a miss can be deleted.
 - Not present: export, heatmap, back-body map, watch or iOS client, multiple medications.
 
-Technical: Kotlin, Jetpack Compose, Material 3. Package `com.deeeelay.injectiontracker`, minSdk 26, targetSdk 35. Version 1.4 (versionCode 5) as of 2026-11-30.
+Technical: Kotlin, Jetpack Compose, Material 3. Package `com.deeeelay.injectiontracker`, minSdk 26, targetSdk 35. Version 1.5 (versionCode 6) as of 2026-11-30.
 
 Open decision: whether Android backup of injection data (`android:allowBackup="true"`, currently on) is wanted. How it fits with "on-device only" has not been decided.
 

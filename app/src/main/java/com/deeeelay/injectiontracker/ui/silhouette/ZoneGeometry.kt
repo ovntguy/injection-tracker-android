@@ -1,5 +1,6 @@
 package com.deeeelay.injectiontracker.ui.silhouette
 
+import com.deeeelay.injectiontracker.domain.BodySide
 import com.deeeelay.injectiontracker.domain.InjectionSite
 import kotlin.math.hypot
 
@@ -38,18 +39,25 @@ object ZoneGeometry {
     const val MIN_DP_PER_UNIT = 4.0f
     const val MAX_DP_PER_UNIT = 6.0f
 
+    /**
+     * Enlarged-thigh dp per viewBox unit. The closest thigh spots are 3.1 units apart, so the floor
+     * keeps them at least 48 dp apart; below it the screen scrolls instead.
+     */
+    const val THIGH_MIN_DP_PER_UNIT = 15.5f
+    const val THIGH_MAX_DP_PER_UNIT = 22f
+
+    /** On the Log overview, a tap at or below this height on a leg opens that thigh. */
+    const val THIGH_TOP_Y = 126f
+
     // Glyph sizes in dp (Design spec; supersede viewBox dot radii).
     const val LAST_SITE_DOT_DP = 10f
     const val SELECTED_DISC_DP = 20f
     const val SELECTED_HALO_DP = 2f
     const val SELECTED_CHECK_DP = 12f
     const val SELECTED_STROKE_DP = 2f
-    const val HOME_DOT_DP = 10f
-    const val HOME_HALO_DP = 1.5f
-    const val HOME_RING_STROKE_DP = 1.5f
 
-    /** Home marker overall diameter: dot + halo + ring on both sides. */
-    const val HOME_MARKER_DP = HOME_DOT_DP + 2 * HOME_HALO_DP + 2 * HOME_RING_STROKE_DP
+    /** Home's last-site marker: the same plain dot as on Log. */
+    const val HOME_MARKER_DP = LAST_SITE_DOT_DP
 
     data class Point(val x: Float, val y: Float)
 
@@ -61,6 +69,21 @@ object ZoneGeometry {
 
     /** Lower abdomen to just above the knees (Log). Art outside it is clipped. */
     val LOG_CROP = ViewWindow(x = 46f, y = 84f, width = 48f, height = 86f)
+
+    /** One enlarged thigh. The two windows mirror each other about the figure's center line. */
+    fun thighCrop(side: BodySide): ViewWindow = ViewWindow(
+        x = if (side == BodySide.RIGHT) 49.4f else 72.6f,
+        y = 132f,
+        width = 18f,
+        height = 23f,
+    )
+
+    /** The thigh at a point of the Log overview, or null for a point above or beside the legs. */
+    fun thighAt(viewX: Float, viewY: Float): BodySide? {
+        if (viewY < THIGH_TOP_Y || viewY > LOG_CROP.y + LOG_CROP.height) return null
+        if (viewX < LOG_CROP.x || viewX > LOG_CROP.x + LOG_CROP.width) return null
+        return if (viewX < InjectionSite.VIEWPORT_WIDTH / 2) BodySide.RIGHT else BodySide.LEFT
+    }
 
     /**
      * Center of [site] in the rendered figure's local coordinates (any unit, px or dp), where the
@@ -89,7 +112,7 @@ object ZoneGeometry {
         pxPerDp: Float,
         window: ViewWindow = FULL_FRAME,
         rejectDp: Float = REJECT_DISTANCE_DP,
-        sites: List<InjectionSite> = InjectionSite.entries,
+        sites: List<InjectionSite> = InjectionSite.ART_ZONES,
     ): InjectionSite? {
         var best: InjectionSite? = null
         var bestPx = Float.MAX_VALUE
@@ -105,12 +128,19 @@ object ZoneGeometry {
     }
 
     /**
-     * dp per viewBox unit for the Log figure: fill the available space with [LOG_CROP], up to
-     * [MAX_DP_PER_UNIT], never below [MIN_DP_PER_UNIT] (the screen scrolls instead).
+     * dp per viewBox unit for the Log figure: fill the available space with the crop in view (the
+     * overview, or one thigh), within that view's limits. At the floor the screen scrolls instead.
      */
-    fun logFigureScale(availableHeightDp: Float, availableWidthDp: Float): Float =
-        minOf(availableHeightDp / LOG_CROP.height, availableWidthDp / LOG_CROP.width)
-            .coerceIn(MIN_DP_PER_UNIT, MAX_DP_PER_UNIT)
+    fun logFigureScale(
+        availableHeightDp: Float,
+        availableWidthDp: Float,
+        thigh: BodySide? = null,
+    ): Float {
+        val crop = if (thigh == null) LOG_CROP else thighCrop(thigh)
+        val min = if (thigh == null) MIN_DP_PER_UNIT else THIGH_MIN_DP_PER_UNIT
+        val max = if (thigh == null) MAX_DP_PER_UNIT else THIGH_MAX_DP_PER_UNIT
+        return minOf(availableHeightDp / crop.height, availableWidthDp / crop.width).coerceIn(min, max)
+    }
 }
 
 /** Visual state of one zone marker (item 4: differs by shape, fill and label). */

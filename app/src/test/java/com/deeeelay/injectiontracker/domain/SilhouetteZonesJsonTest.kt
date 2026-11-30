@@ -20,7 +20,7 @@ class SilhouetteZonesJsonTest {
         assertThat(json).contains("\"displayStroke\": \"#79747E\"")
         assertThat(json).contains("\"selectStroke\": \"#79747E\"")
 
-        InjectionSite.entries.forEach { site ->
+        InjectionSite.ART_ZONES.forEach { site ->
             assertThat(json).contains("\"id\": \"${site.zoneId}\"")
             assertThat(json).contains(formatCoord(site.viewportX))
             assertThat(json).contains(formatCoord(site.viewportY))

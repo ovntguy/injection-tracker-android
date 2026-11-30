@@ -34,20 +34,17 @@ class ReminderReceiver : BroadcastReceiver() {
                 val timeText = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
                     .withZone(ZoneId.systemDefault())
                     .format(regimen.nextInjectionAt)
+                // Reminder text names no medicine or dose: it can show on a locked phone.
                 val (title, text, id) = if (type == ReminderScheduler.TYPE_DAY_BEFORE) {
                     Triple(
                         context.getString(R.string.notif_day_before_title),
-                        context.getString(R.string.notif_day_before_text, regimen.medicineName, timeText),
+                        context.getString(R.string.notif_day_before_text, timeText),
                         ReminderScheduler.NOTIFICATION_ID_DAY_BEFORE,
                     )
                 } else {
                     Triple(
                         context.getString(R.string.notif_at_time_title),
-                        context.getString(
-                            R.string.notif_at_time_text,
-                            regimen.medicineName,
-                            regimen.dosage,
-                        ),
+                        context.getString(R.string.notif_at_time_text),
                         ReminderScheduler.NOTIFICATION_ID_AT_TIME,
                     )
                 }
