@@ -8,6 +8,8 @@ import com.deeeelay.injectiontracker.domain.Frequency
 import com.deeeelay.injectiontracker.domain.InjectionSite
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -25,6 +27,8 @@ data class HomeUiState(
     /** When [lastSite] was logged (last done log, never a miss). */
     val lastSiteAt: Instant? = null,
 )
+
+enum class MissedResult { Saved, Failed }
 
 private const val TAG = "HomeViewModel"
 
@@ -47,16 +51,24 @@ class HomeViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     private var missedJob: Job? = null
+    private val _missedResult = MutableStateFlow<MissedResult?>(null)
+    /** Set once a mark-as-missed has actually finished, so success is never announced early. */
+    val missedResult: StateFlow<MissedResult?> = _missedResult.asStateFlow()
+
+    fun clearMissedResult() {
+        _missedResult.value = null
+    }
 
     /** Returns false (and logs nothing) while a previous mark is still being saved. */
     fun logMissed(): Boolean {
         if (missedJob?.isActive == true) return false
         missedJob = viewModelScope.launch {
             try {
-                repository.logMissed()
+                if (repository.logMissed()) _missedResult.value = MissedResult.Saved
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 Log.e(TAG, "Mark missed failed", e)
+                _missedResult.value = MissedResult.Failed
             }
         }
         return true

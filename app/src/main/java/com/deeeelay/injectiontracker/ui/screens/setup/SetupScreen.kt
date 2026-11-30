@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.deeeelay.injectiontracker.R
-import com.deeeelay.injectiontracker.ui.components.SaveFailedToast
+import com.deeeelay.injectiontracker.ui.components.SaveFailedSnackbarHost
 import com.deeeelay.injectiontracker.ui.components.DateTimeFields
 import com.deeeelay.injectiontracker.ui.components.FrequencyDropdown
 
@@ -45,7 +45,6 @@ fun SetupScreen(
     LaunchedEffect(state.saved) {
         if (state.saved) onSaved()
     }
-    SaveFailedToast(state.saveFailed, onShown = viewModel::clearSaveFailed)
     val context = LocalContext.current
     // The result needs no handling: Home re-checks notification access on resume.
     val notificationPermission = rememberLauncherForActivityResult(
@@ -62,6 +61,7 @@ fun SetupScreen(
 
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.setup_title)) }) },
+        snackbarHost = { SaveFailedSnackbarHost(state.saveFailed, onShown = viewModel::clearSaveFailed) },
     ) { padding ->
         Column(
             modifier = Modifier

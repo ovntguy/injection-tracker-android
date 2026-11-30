@@ -16,4 +16,7 @@ interface InjectionLogDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(entity: InjectionLogEntity)
+
+    @Query("DELETE FROM injection_logs WHERE id = :id")
+    suspend fun delete(id: String)
 }

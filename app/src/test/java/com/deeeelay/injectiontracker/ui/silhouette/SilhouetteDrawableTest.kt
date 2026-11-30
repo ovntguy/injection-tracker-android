@@ -162,16 +162,40 @@ class SilhouetteDrawableTest {
         assertThat(SideLabels.fits(178f)).isTrue() // Home with a last site (280 dp tall)
         assertThat(SideLabels.fits(140f)).isTrue() // Home empty state (220 dp tall)
         assertThat(SideLabels.fits(80f)).isFalse()
-        // Log at its 1.7 dp/unit floor still shows them.
-        assertThat(SideLabels.fits(ZoneGeometry.LOG_BODY_CROP.width * ZoneGeometry.MIN_DP_PER_UNIT)).isTrue()
+        // Log at its 4.0 dp/unit floor still shows them.
+        assertThat(SideLabels.fits(ZoneGeometry.LOG_CROP.width * ZoneGeometry.MIN_DP_PER_UNIT)).isTrue()
     }
 
     @Test
-    fun homeAndLogBothUseNomarkersArt() {
+    fun zoomedLogArtIsTheLockedOutlineWithoutTheArms() {
+        fun points(file: String): List<Pair<Float, Float>> {
+            val d = Regex("""android:name="body_outline"\s+android:pathData="([^"]+)"""")
+                .find(File(drawableDir(), file).readText())!!.groupValues[1]
+            return Regex("""([0-9.]+) ([0-9.]+)""").findAll(d)
+                .map { it.groupValues[1].toFloat() to it.groupValues[2].toFloat() }.toList()
+        }
+        val base = points("silhouette_select_unselected_nomarkers.xml")
+        val zoomed = points("silhouette_log_zoomed.xml")
+        // Same points in the same order, so the drawing still lines up with the zone centers.
+        var from = 0
+        zoomed.forEach { point ->
+            val at = base.subList(from, base.size).indexOf(point)
+            assertThat(at).isAtLeast(0)
+            from += at + 1
+        }
+        // Inside the Log crop only the torso and legs remain: no outline reaches the side edges.
+        val crop = ZoneGeometry.LOG_CROP
+        zoomed.filter { (_, y) -> y in crop.y..(crop.y + crop.height) }.forEach { (x, _) ->
+            assertThat(x).isIn(com.google.common.collect.Range.open(crop.x, crop.x + crop.width))
+        }
+    }
+
+    @Test
+    fun homeAndLogUseTheirOwnBaseArt() {
         assertThat(silhouetteBaseDrawableRes(SilhouetteMode.Display))
             .isEqualTo(com.deeeelay.injectiontracker.R.drawable.silhouette_display_empty_nomarkers)
         assertThat(silhouetteBaseDrawableRes(SilhouetteMode.Select))
-            .isEqualTo(com.deeeelay.injectiontracker.R.drawable.silhouette_select_unselected_nomarkers)
+            .isEqualTo(com.deeeelay.injectiontracker.R.drawable.silhouette_log_zoomed)
     }
 
     private companion object {

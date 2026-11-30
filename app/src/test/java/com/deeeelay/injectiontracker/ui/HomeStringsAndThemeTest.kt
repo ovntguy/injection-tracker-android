@@ -36,7 +36,7 @@ class HomeStringsAndThemeTest {
     @Test
     fun designStringsAreExact() {
         assertThat(string("home_last_site")).isEqualTo("Last site")
-        assertThat(string("home_no_shots_yet")).isEqualTo("No shots logged yet")
+        assertThat(string("home_no_shots_yet")).isEqualTo("Your first logged shot will show here")
         assertThat(string("home_last_site_description")).isEqualTo("Last site: %1\$s, %2\$s")
         assertThat(string("home_next_shot")).isEqualTo("Next shot")
         assertThat(string("action_mark_as_missed")).isEqualTo("Mark as missed")
@@ -66,6 +66,20 @@ class HomeStringsAndThemeTest {
         val dec30 = ZonedDateTime.of(2025, 12, 30, 9, 0, 0, 0, zone).toInstant()
         assertThat(Formatters.shortDate(nov7, now, zone)).isEqualTo("Nov 7")
         assertThat(Formatters.shortDate(dec30, now, zone)).isEqualTo("Dec 30, 2025")
+    }
+
+    @Test
+    fun heroDateTimeBreaksOnlyAfterTheDot() {
+        val zone = ZoneId.of("America/Chicago")
+        val now = ZonedDateTime.of(2026, 12, 28, 10, 0, 0, 0, zone).toInstant()
+        val thisYear = ZonedDateTime.of(2026, 12, 30, 12, 50, 0, 0, zone).toInstant()
+        val nextYear = ZonedDateTime.of(2027, 1, 11, 12, 50, 0, 0, zone).toInstant()
+        val soon = Formatters.heroDateTime(thisYear, now, zone)
+        assertThat(soon).startsWith("Dec\u00a030\u00a0\u00b7 ")
+        assertThat(soon.count { it == ' ' }).isEqualTo(1)
+        val later = Formatters.heroDateTime(nextYear, now, zone)
+        assertThat(later).startsWith("Jan\u00a011,\u00a02027\u00a0\u00b7 ")
+        assertThat(later.count { it == ' ' }).isEqualTo(1)
     }
 
     @Test
@@ -122,7 +136,7 @@ class HomeStringsAndThemeTest {
         assertThat(state.lastSiteAt).isNull()
         assertThat(state.nextInjectionAt).isEqualTo(due)
         // LastSiteRow shows this exact string when lastSite and lastSiteAt are null.
-        assertThat(string("home_no_shots_yet")).isEqualTo("No shots logged yet")
+        assertThat(string("home_no_shots_yet")).isEqualTo("Your first logged shot will show here")
     }
 
     @Test

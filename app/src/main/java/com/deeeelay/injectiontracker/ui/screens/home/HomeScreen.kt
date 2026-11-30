@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -56,6 +57,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.deeeelay.injectiontracker.R
 import com.deeeelay.injectiontracker.ui.components.areNotificationsEnabled
 import com.deeeelay.injectiontracker.domain.NextShotRelative
+import com.deeeelay.injectiontracker.domain.Scheduling
 import com.deeeelay.injectiontracker.domain.ZoneReadout
 import com.deeeelay.injectiontracker.ui.components.Formatters
 import com.deeeelay.injectiontracker.ui.components.nextShotRelativeText
@@ -74,9 +76,19 @@ fun HomeScreen(
     onLogInjection: () -> Unit,
     onEditRegimen: () -> Unit,
     onMissedLogged: () -> Unit = {},
+    onMissedFailed: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var showMissed by remember { mutableStateOf(false) }
+    val missedResult by viewModel.missedResult.collectAsStateWithLifecycle()
+    LaunchedEffect(missedResult) {
+        when (missedResult) {
+            MissedResult.Saved -> onMissedLogged()
+            MissedResult.Failed -> onMissedFailed()
+            null -> return@LaunchedEffect
+        }
+        viewModel.clearMissedResult()
+    }
     // Item 16: the relative "Next shot" line refreshes on resume and every minute while visible.
     val now = rememberHomeNow()
     val context = LocalContext.current
@@ -145,9 +157,12 @@ fun HomeScreen(
             onDismissRequest = { showMissed = false },
             sheetState = sheetState,
         ) {
+            // The date the schedule will move to if this is confirmed now.
+            val nextIfMissed = Scheduling.nextAfterTerminalLog(now, state.frequency)
             MissedSheetContent(
+                nextIfMissed = Formatters.heroDateTime(nextIfMissed, now),
                 onConfirm = {
-                    if (viewModel.logMissed()) onMissedLogged()
+                    viewModel.logMissed()
                     showMissed = false
                 },
                 onCancel = { showMissed = false },
@@ -158,7 +173,7 @@ fun HomeScreen(
 
 /** Item 18 sheet: title `Mark as missed?`, confirm `Mark missed`. */
 @Composable
-internal fun MissedSheetContent(onConfirm: () -> Unit, onCancel: () -> Unit) {
+internal fun MissedSheetContent(nextIfMissed: String, onConfirm: () -> Unit, onCancel: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -168,6 +183,10 @@ internal fun MissedSheetContent(onConfirm: () -> Unit, onCancel: () -> Unit) {
     ) {
         Text(stringResource(R.string.missed_title), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.missed_body), style = MaterialTheme.typography.bodyMedium)
+        Text(
+            stringResource(R.string.missed_next, nextIfMissed),
+            style = MaterialTheme.typography.titleMedium,
+        )
         Button(onClick = onConfirm, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.action_mark_missed))
         }
@@ -194,7 +213,7 @@ fun HomeContent(
             .fillMaxSize()
             .padding(horizontal = 24.dp, vertical = 16.dp),
         top = {
-            Text(state.medicineName, style = MaterialTheme.typography.headlineMedium)
+            Text(state.medicineName, style = MaterialTheme.typography.titleLarge)
             Text(
                 text = stringResource(
                     R.string.home_dose_frequency,
@@ -207,6 +226,10 @@ fun HomeContent(
             // Item 16: no regimen yet means no card (setup flow owns that state).
             state.nextInjectionAt?.let { due ->
                 NextShotCard(due = due, now = now, zone = zone)
+            }
+            // Reminders are the point of the app, so a block on them sits by the due date.
+            if (remindersWanted && !notificationsAllowed) {
+                NotificationsOffCard(onEnableNotifications)
             }
             Text(
                 stringResource(R.string.home_last_site),
@@ -221,32 +244,41 @@ fun HomeContent(
             Button(onClick = onLogInjection, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.action_log_injection))
             }
-            OutlinedButton(onClick = onMarkMissed, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.action_mark_as_missed))
+            // Offered only once the shot is due.
+            if (state.nextInjectionAt?.let { Scheduling.canMarkMissed(it, now) } == true) {
+                OutlinedButton(onClick = onMarkMissed, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.action_mark_as_missed))
+                }
             }
             TextButton(onClick = onEditRegimen, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.action_edit_regimen))
             }
-            if (remindersWanted && !notificationsAllowed) {
-                Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                    ),
-                ) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                            stringResource(R.string.home_notif_denied),
-                            color = MaterialTheme.colorScheme.onErrorContainer,
-                        )
-                        TextButton(
-                            onClick = onEnableNotifications,
-                        ) { Text(stringResource(R.string.action_enable)) }
-                    }
-                }
-            }
             Spacer(Modifier.height(8.dp))
         },
     )
+}
+
+@Composable
+private fun NotificationsOffCard(onEnable: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+    ) {
+        Column(Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp)) {
+            Text(
+                stringResource(R.string.home_notif_denied),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+            )
+            TextButton(
+                onClick = onEnable,
+                modifier = Modifier.align(Alignment.End),
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                ),
+            ) { Text(stringResource(R.string.action_enable)) }
+        }
+    }
 }
 
 /**
@@ -319,17 +351,17 @@ internal fun NextShotCard(due: Instant, now: Instant, zone: ZoneId) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(R.string.home_next_shot),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = Formatters.heroDateTime(due, zone),
-                style = MaterialTheme.typography.titleLarge,
+                text = Formatters.heroDateTime(due, now, zone),
+                style = MaterialTheme.typography.headlineMedium,
             )
             val relative = NextShotRelative.of(due, now, zone)
             Text(
                 text = nextShotRelativeText(relative),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.titleMedium,
                 color = if (relative.overdue) {
                     MaterialTheme.colorScheme.error
                 } else {

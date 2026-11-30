@@ -24,11 +24,6 @@ object Formatters {
     fun time(instant: Instant, zone: ZoneId = ZoneId.systemDefault()): String =
         timeShort.withZone(zone).format(instant)
 
-    fun heroDateTime(instant: Instant, zone: ZoneId = ZoneId.systemDefault()): String {
-        val zdt = instant.atZone(zone)
-        return "${dateMedium.format(zdt)} · ${timeShort.format(zdt)}"
-    }
-
     private val monthDay: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d")
     private val monthDayYear: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy")
 
@@ -38,6 +33,18 @@ object Formatters {
         val sameYear = date.year == now.atZone(zone).year
         return (if (sameYear) monthDay else monthDayYear).format(date)
     }
+
+    /**
+     * Next shot date and time, set large on Home. The spaces inside each part don't break, so a
+     * narrow screen or large text wraps only after the dot.
+     */
+    fun heroDateTime(instant: Instant, now: Instant, zone: ZoneId = ZoneId.systemDefault()): String {
+        val date = shortDate(instant, now, zone).replace(' ', NBSP)
+        val clock = time(instant, zone).replace(' ', NBSP)
+        return "$date$NBSP\u00b7 $clock"
+    }
+
+    private const val NBSP = '\u00a0'
 
     fun monthTitle(yearMonth: java.time.YearMonth, locale: Locale = Locale.getDefault()): String {
         val month = yearMonth.month.getDisplayName(TextStyle.FULL, locale)

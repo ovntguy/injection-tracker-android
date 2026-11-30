@@ -19,8 +19,8 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 
 /**
- * Design Critique screenshots for the short-screen case (360×640 dp): the body crop holds the
- * 1.7 dp/unit floor and the content scrolls, while the readout and Save log stay pinned in the
+ * Design Critique screenshots for the short-screen case (360×640 dp): the zoomed figure holds the
+ * 4.0 dp/unit floor and the content scrolls, while the readout and Save log stay pinned in the
  * bottom bar. Scroll top and bottom, each before and after a zone tap.
  */
 @RunWith(Parameterized::class)
@@ -46,7 +46,7 @@ class P1LogSmallScreenSnapshotTest(private val night: Boolean) {
     private val beforeTap = LogDoneState(
         date = LocalDate.of(2026, 11, 14),
         time = LocalTime.of(9, 8),
-        lastSite = InjectionSite.RIGHT_UPPER_ARM_PROXIMAL,
+        lastSite = InjectionSite.RIGHT_UPPER_THIGH_PROXIMAL,
         lastSiteAt = ZonedDateTime.of(2026, 11, 7, 17, 50, 0, 0, zone).toInstant(),
     )
     private val afterTap = beforeTap.copy(site = InjectionSite.RIGHT_UPPER_THIGH_MID)

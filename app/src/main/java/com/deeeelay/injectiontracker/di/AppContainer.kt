@@ -9,6 +9,7 @@ import com.deeeelay.injectiontracker.data.repo.TrackerRepository
 import com.deeeelay.injectiontracker.notifications.ReminderScheduler
 import com.deeeelay.injectiontracker.ui.screens.calendar.CalendarViewModel
 import com.deeeelay.injectiontracker.ui.screens.home.HomeViewModel
+import com.deeeelay.injectiontracker.ui.screens.logdone.EditLogViewModel
 import com.deeeelay.injectiontracker.ui.screens.logdone.LogDoneViewModel
 import com.deeeelay.injectiontracker.ui.screens.regimen.EditRegimenViewModel
 import com.deeeelay.injectiontracker.ui.screens.settings.SettingsViewModel
@@ -41,6 +42,7 @@ class InjectionViewModelFactory(
             modelClass.isAssignableFrom(SetupViewModel::class.java) -> SetupViewModel(repository)
             modelClass.isAssignableFrom(HomeViewModel::class.java) -> HomeViewModel(repository)
             modelClass.isAssignableFrom(LogDoneViewModel::class.java) -> LogDoneViewModel(repository)
+            modelClass.isAssignableFrom(EditLogViewModel::class.java) -> EditLogViewModel(repository)
             modelClass.isAssignableFrom(CalendarViewModel::class.java) -> CalendarViewModel(repository)
             modelClass.isAssignableFrom(SettingsViewModel::class.java) -> SettingsViewModel(repository)
             modelClass.isAssignableFrom(EditRegimenViewModel::class.java) -> EditRegimenViewModel(repository)

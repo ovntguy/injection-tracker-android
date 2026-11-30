@@ -5,7 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.deeeelay.injectiontracker.data.repo.TrackerRepository
 import com.deeeelay.injectiontracker.domain.InjectionLog
 import com.deeeelay.injectiontracker.domain.LogType
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -80,8 +84,11 @@ object CalendarRules {
         if (month == YearMonth.from(today)) today else null
 }
 
+/** A calendar entry waiting to be deleted, with the next shot before and after. */
+data class PendingDelete(val id: String, val from: Instant, val to: Instant)
+
 class CalendarViewModel(
-    repository: TrackerRepository,
+    private val repository: TrackerRepository,
     private val zone: ZoneId = ZoneId.systemDefault(),
 ) : ViewModel() {
     private val month = MutableStateFlow(YearMonth.now(zone))
@@ -101,6 +108,42 @@ class CalendarViewModel(
             selectedEntries = CalendarRules.entriesOn(selectedDate, entries, zone),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CalendarUiState())
+
+    private val _pendingDelete = MutableStateFlow<PendingDelete?>(null)
+    val pendingDelete: StateFlow<PendingDelete?> = _pendingDelete.asStateFlow()
+    private val _deleteFailed = MutableStateFlow(false)
+    val deleteFailed: StateFlow<Boolean> = _deleteFailed.asStateFlow()
+
+    /** Works out what deleting would do to the next shot, then asks. */
+    fun requestDelete(log: InjectionLog) {
+        viewModelScope.launch {
+            val snapshot = repository.snapshot.first()
+            val from = snapshot.regimen?.nextInjectionAt ?: return@launch
+            val to = snapshot.nextAfterChange(removeId = log.id) ?: return@launch
+            _pendingDelete.value = PendingDelete(log.id, from, to)
+        }
+    }
+
+    fun dismissDelete() {
+        _pendingDelete.value = null
+    }
+
+    fun confirmDelete() {
+        val pending = _pendingDelete.value ?: return
+        _pendingDelete.value = null
+        viewModelScope.launch {
+            try {
+                repository.deleteLog(pending.id)
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                _deleteFailed.value = true
+            }
+        }
+    }
+
+    fun clearDeleteFailed() {
+        _deleteFailed.value = false
+    }
 
     fun previousMonth() = changeMonth(month.value.minusMonths(1))
     fun nextMonth() = changeMonth(month.value.plusMonths(1))

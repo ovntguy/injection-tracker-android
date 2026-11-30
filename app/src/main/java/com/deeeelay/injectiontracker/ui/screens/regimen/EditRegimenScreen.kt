@@ -29,7 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.deeeelay.injectiontracker.R
-import com.deeeelay.injectiontracker.ui.components.SaveFailedToast
+import com.deeeelay.injectiontracker.ui.components.SaveFailedSnackbarHost
 import com.deeeelay.injectiontracker.ui.components.DateTimeFields
 import com.deeeelay.injectiontracker.ui.components.FrequencyDropdown
 
@@ -43,9 +43,9 @@ fun EditRegimenScreen(
     LaunchedEffect(state.saved) {
         if (state.saved) onFinished(state.savedWithChanges)
     }
-    SaveFailedToast(state.saveFailed, onShown = viewModel::clearSaveFailed)
 
     Scaffold(
+        snackbarHost = { SaveFailedSnackbarHost(state.saveFailed, onShown = viewModel::clearSaveFailed) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.edit_regimen_title)) },

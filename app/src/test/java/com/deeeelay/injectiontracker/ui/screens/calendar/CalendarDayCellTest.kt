@@ -6,7 +6,8 @@ import java.io.File
 
 /**
  * Day cell states (BUILD FROM HERE, rev 2026-11-15): 40 dp circles, selected is
- * primaryContainer (never primary), today is a 1 dp primary outline, markers 2 dp below.
+ * primaryContainer (never primary), today is a 1 dp primary outline, markers inside
+ * the circle under the number.
  */
 class CalendarDayCellTest {
     private val source by lazy {
@@ -17,12 +18,13 @@ class CalendarDayCellTest {
     }
 
     @Test
-    fun dateCircleIs40dpAndMarkersSit2dpBelowWith2dpGap() {
+    fun dateCircleIs40dpAndMarkersSitInsideItWith2dpGap() {
         assertThat(source).contains("private val DateCircle = 40.dp")
         assertThat(source).contains("private val TodayOutline = 1.dp")
         assertThat(source).contains("private val MarkerGap = 2.dp")
         assertThat(source).contains("Arrangement.spacedBy(MarkerGap)")
-        assertThat(source).contains("Modifier.padding(top = MarkerGap)")
+        assertThat(source).contains(".align(Alignment.BottomCenter)")
+        assertThat(source).contains(".padding(bottom = MarkerInset)")
     }
 
     @Test

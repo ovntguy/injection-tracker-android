@@ -45,6 +45,12 @@ enum class InjectionSite(
         const val CENTERS_VERSION = "v2-tighter-bands"
         const val ZONES_VERSION = "v1.1-lr-swap"
 
+        /**
+         * The zones the Log screen offers: abdomen and thighs. The upper-arm zones are not offered
+         * any more, but stay defined so entries already saved with them still load and display.
+         */
+        val LOG_SITES: List<InjectionSite> by lazy { entries.filterNot { "UPPER_ARM" in it.name } }
+
         fun fromPersistedName(raw: String?): InjectionSite? {
             if (raw.isNullOrBlank()) return null
             entries.find { it.name == raw }?.let { return it }

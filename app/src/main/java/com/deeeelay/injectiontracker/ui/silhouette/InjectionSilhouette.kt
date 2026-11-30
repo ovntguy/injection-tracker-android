@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -49,13 +50,13 @@ private val MinHitTarget = InjectionSite.HIT_TARGET_DP.dp
 
 /**
  * Base art without zone dots; markers are drawn in code from zones.json cx/cy.
- * Both Home and Log use Visual's `_nomarkers` art and draw R/L in code ([SideLabels]) in one
- * style (Design Critique round 2: the baked Log glyphs were ~24 dp gray, heavier than the heading).
+ * Home uses Visual's `_nomarkers` art and Log a zoomed copy of it without the arms; both draw
+ * R/L in code ([SideLabels]) in one style (Design Critique round 2: the baked Log glyphs were ~24 dp gray, heavier than the heading).
  */
 @DrawableRes
 fun silhouetteBaseDrawableRes(mode: SilhouetteMode): Int = when (mode) {
     SilhouetteMode.Display -> R.drawable.silhouette_display_empty_nomarkers
-    SilhouetteMode.Select -> R.drawable.silhouette_select_unselected_nomarkers
+    SilhouetteMode.Select -> R.drawable.silhouette_log_zoomed
 }
 
 /** Code-drawn R/L for Home and Log, placed where Visual's baked glyphs sit in the base art. */
@@ -64,6 +65,11 @@ object SideLabels {
     const val RIGHT_X = 22f
     const val LEFT_X = 118f
     const val Y = 24f
+
+    /** Log's zoomed figure has no head or arms for context: its R/L sit low, beside the legs. */
+    const val LOG_RIGHT_X = 44f
+    const val LOG_LEFT_X = 96f
+    const val LOG_Y = 164f
 
     /** Text size, bold, onSurfaceVariant on both screens (Design Critique round 2: ~14sp). */
     const val TEXT_SP = 14f
@@ -140,9 +146,9 @@ fun silhouetteDrawableName(mode: SilhouetteMode, site: InjectionSite?): String {
  * Silhouette with code-drawn zone markers.
  *
  * - [SilhouetteMode.Display] (Home): [markedSite] is the last site, drawn as the 16 dp Home marker.
- * - [SilhouetteMode.Select] (Log): all 18 zones show a 14 dp hollow ring; [lastSite] gets a
- *   center dot; [markedSite] is the selection (20 dp disc + check). Taps within [hitPadding] of
- *   the figure snap to the nearest zone; taps > 28 dp from every center are ignored.
+ * - [SilhouetteMode.Select] (Log): the [InjectionSite.LOG_SITES] zones are not drawn until used:
+ *   [lastSite] is a solid dot and [markedSite] is the selection (20 dp disc + check). Taps within
+ *   [hitPadding] of the figure snap to the nearest zone; taps > 52 dp from every center are ignored.
  */
 @Composable
 fun InjectionSilhouette(
@@ -194,6 +200,8 @@ fun InjectionSilhouette(
                                     figureHeightPx = heightPx,
                                     pxPerDp = density.density,
                                     window = window,
+                                    rejectDp = ZoneGeometry.LOG_REJECT_DISTANCE_DP,
+                                    sites = InjectionSite.LOG_SITES,
                                 )?.let { onSiteSelected?.invoke(it) }
                             }
                         }
@@ -209,9 +217,9 @@ fun InjectionSilhouette(
                     .size(widthDp, heightDp)
                     .semantics { contentDescription = imageDescription },
             ) {
-                Canvas(Modifier.fillMaxSize()) {
-                    // Draw the whole 140×220 art, shifted so [window] lands in this box. The body lies
-                    // inside every window, so nothing needs clipping.
+                Canvas(Modifier.fillMaxSize().clipToBounds()) {
+                    // Draw the whole 140×220 art, shifted so [window] lands in this box, and clip
+                    // whatever falls outside it (Log shows only the abdomen and thighs).
                     val unit = size.width / window.width
                     translate(-window.x * unit, -window.y * unit) {
                         with(art) { draw(Size(VIEWPORT_W * unit, VIEWPORT_H * unit)) }
@@ -229,8 +237,6 @@ fun InjectionSilhouette(
                             selected = markedSite,
                             lastSite = lastSite,
                             colors = MarkerColors(
-                                rest = colors.onSurfaceVariant,
-                                lastRing = colors.outline,
                                 lastDot = colors.onSurfaceVariant,
                                 selected = colors.primary,
                                 halo = colors.surface,
@@ -241,11 +247,21 @@ fun InjectionSilhouette(
                     }
                 }
                 if (!hideSideLabels && SideLabels.fits(widthDp.value)) {
-                    SideLabel(stringResource(R.string.silhouette_side_right), SideLabels.RIGHT_X, window, widthDp, heightDp)
-                    SideLabel(stringResource(R.string.silhouette_side_left), SideLabels.LEFT_X, window, widthDp, heightDp)
+                    val zoomed = mode == SilhouetteMode.Select
+                    val labelY = if (zoomed) SideLabels.LOG_Y else SideLabels.Y
+                    SideLabel(
+                        stringResource(R.string.silhouette_side_right),
+                        if (zoomed) SideLabels.LOG_RIGHT_X else SideLabels.RIGHT_X,
+                        labelY, window, widthDp, heightDp,
+                    )
+                    SideLabel(
+                        stringResource(R.string.silhouette_side_left),
+                        if (zoomed) SideLabels.LOG_LEFT_X else SideLabels.LEFT_X,
+                        labelY, window, widthDp, heightDp,
+                    )
                 }
                 if (selectable) {
-                    InjectionSite.entries.forEach { site ->
+                    InjectionSite.LOG_SITES.forEach { site ->
                         val c = ZoneGeometry.markerCenter(site, widthDp.value, heightDp.value, window)
                         val label = ZoneReadout.label(site)
                         val isSelected = site == markedSite
@@ -273,18 +289,19 @@ fun InjectionSilhouette(
 private fun SideLabel(
     text: String,
     viewportX: Float,
+    viewportY: Float,
     window: ZoneGeometry.ViewWindow,
     widthDp: Dp,
     heightDp: Dp,
 ) {
-    // On Log the glyph centers (x 22 / 118) sit just outside the body crop, so the labels draw
-    // beside the figure, in the hit padding; the parent does not clip.
+    // On Log the glyph centers sit just outside the crop, so the labels draw beside the figure,
+    // in the hit padding; the parent does not clip.
     val box = 24.dp
     Box(
         modifier = Modifier
             .offset(
                 x = widthDp * ((viewportX - window.x) / window.width) - box / 2,
-                y = heightDp * ((SideLabels.Y - window.y) / window.height) - box / 2,
+                y = heightDp * ((viewportY - window.y) / window.height) - box / 2,
             )
             .size(box)
             .clearAndSetSemantics {},
@@ -300,8 +317,6 @@ private fun SideLabel(
 }
 
 private class MarkerColors(
-    val rest: Color,
-    val lastRing: Color,
     val lastDot: Color,
     val selected: Color,
     val halo: Color,
@@ -315,21 +330,14 @@ private fun DrawScope.drawSelectMarkers(
     colors: MarkerColors,
     check: VectorPainter,
 ) {
-    val ringStroke = ZoneGeometry.RING_STROKE_DP.dp.toPx()
-    val ringRadius = ZoneGeometry.REST_RING_DP.dp.toPx() / 2 - ringStroke / 2
-    // Rings and last-site first; the selected glyph draws above its neighbors.
-    InjectionSite.entries.forEach { site ->
-        val c = ZoneGeometry.markerCenter(site, size.width, size.height, window).let { Offset(it.x, it.y) }
-        when (zoneGlyph(site, selected, lastSite)) {
-            ZoneGlyph.Rest -> drawCircle(colors.rest, ringRadius, c, style = Stroke(ringStroke))
-            ZoneGlyph.LastSite -> {
-                drawCircle(colors.lastRing, ringRadius, c, style = Stroke(ringStroke))
-                drawCircle(colors.lastDot, ZoneGeometry.LAST_SITE_DOT_DP.dp.toPx() / 2, c)
-            }
-            ZoneGlyph.Selected -> Unit
+    // The last-site dot first; the selected glyph draws above it.
+    InjectionSite.LOG_SITES.forEach { site ->
+        if (zoneGlyph(site, selected, lastSite) == ZoneGlyph.LastSite) {
+            val c = ZoneGeometry.markerCenter(site, size.width, size.height, window)
+            drawCircle(colors.lastDot, ZoneGeometry.LAST_SITE_DOT_DP.dp.toPx() / 2, Offset(c.x, c.y))
         }
     }
-    selected?.let { site ->
+    selected?.takeIf { it in InjectionSite.LOG_SITES }?.let { site ->
         val c = ZoneGeometry.markerCenter(site, size.width, size.height, window).let { Offset(it.x, it.y) }
         val discRadius = ZoneGeometry.SELECTED_DISC_DP.dp.toPx() / 2
         drawCircle(colors.halo, discRadius + ZoneGeometry.SELECTED_HALO_DP.dp.toPx(), c)
