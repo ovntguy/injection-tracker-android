@@ -185,7 +185,7 @@ On Home the due date and time is the largest text, and how far away it is sits o
 One violet family on quiet violet-tinted neutrals, with red held back for things that need attention. Values are the Material 3 baseline scheme from seed #6750A4, with one override: the card tint. In the frontmatter, unprefixed names are light mode and `dark-` names are their dark mode partners.
 
 ### Primary
-- **Action Violet** (`action-violet` / `dark-action-violet`): what can be tapped or is selected: filled, outlined and text buttons, switches, settings section labels, today's calendar outline, and the done, upcoming and site markers.
+- **Action Violet** (`action-violet` / `dark-action-violet`): what can be tapped or is selected: filled, outlined and text buttons, switches, settings section labels, today's calendar outline, and the done, upcoming and selected-site markers.
 - **Violet Wash** (`violet-wash`): the selected calendar day.
 
 ### Secondary
@@ -194,7 +194,7 @@ One violet family on quiet violet-tinted neutrals, with red held back for things
 ### Neutral
 - **Paper** (`paper`): the screen background.
 - **Ink** (`ink`): primary text.
-- **Soft Ink** (`ink-soft`): supporting text, the next-shot card label, side labels and the last-used zone dot on Log.
+- **Soft Ink** (`ink-soft`): supporting text, the next-shot card label, side labels and the last-used site dot on Home and Log.
 - **Card Tint** (`card-tint`): the Next shot card. This is the one override of the baseline.
 - **Nav Tint** (`nav-tint`): the bottom navigation bar.
 - **Outline** (`outline`, `outline-faint`): outlined controls; the faint step is the divider above the Log screen's bottom bar.
@@ -238,7 +238,7 @@ Single-column phone screens, edge to edge with system insets. Home, Setup, Edit 
 
 Three destinations sit in a bottom navigation bar: Home, Calendar and Settings. Setup, Log injection and Edit regimen are full screens.
 
-Home gives the body figure whatever height is left, between 88dp and 336dp, with the figure and the last-site text side by side in equal halves. Under 160dp the R and L labels hide and the marker shrinks to 12dp. Home scrolls only when less than 88dp remains. On Log the figure is zoomed from the lower abdomen to just above the knees and fills the available space, and the zone readout and Save button stay pinned at the bottom.
+Home gives the body figure whatever height is left, between 88dp and 336dp, with the figure and the last-site text side by side in equal halves. Under 160dp the R and L labels hide and the last-site dot shrinks to 8dp. Home scrolls only when less than 88dp remains. On Log the figure is zoomed from the lower abdomen to just above the knees and fills the available space, and the zone readout and Save button stay pinned at the bottom.
 
 The calendar is a Sunday-first seven-column grid with 40dp day circles in 52dp-tall cells. Layouts are checked on Pixel 5 and 360 by 640dp snapshots. There is no tablet layout.
 
@@ -286,7 +286,7 @@ Familiar and roomy: stock Android controls with generous space and easy tap targ
 - A failed save shows a long snackbar on the form, kept above the keyboard.
 
 ### Body Figure
-- A front-facing outline. Log shows it zoomed, without the arms. The six abdomen zones are picked on that overview; tapping a thigh replaces it with that thigh enlarged, with its name, a Full view button and 15 spots, and hides the date and time fields. System back returns to the overview. Spot centers are at least 48dp apart in either view; short screens scroll instead of shrinking. Zones are not drawn until used, so no rings clutter the figure: the last-used zone is a 10dp solid dot, a tap within 52dp selects the nearest zone, and the selection is a 20dp violet disc with a check and a surface-colored halo. Home shows the whole body and only the last site, as a 16dp ringed dot. The upper-arm zones and the old three-band thigh zones are no longer offered, but entries saved with them still display.
+- A front-facing outline. Log shows it zoomed, without the arms. The six abdomen zones are picked on that overview; tapping a thigh replaces it with that thigh enlarged, with its name, a Full view button and 15 spots, and hides the date and time fields. System back returns to the overview. Spot centers are at least 48dp apart in either view; short screens scroll instead of shrinking. Zones are not drawn until used, so no rings clutter the figure: the last-used zone is a 10dp solid dot, a tap within 52dp selects the nearest zone, and the selection is a 20dp violet disc with a check and a surface-colored halo. Home shows the whole body and only the last site, as the same plain 10dp dot Log uses. The upper-arm zones and the old three-band thigh zones are no longer offered, but entries saved with them still display.
 - Night drawables exist alongside the day ones with the same line color. R is the screen's left side and L is its right.
 
 ### Calendar Day

@@ -33,12 +33,12 @@ class HomeFigureLayoutTest {
     }
 
     @Test
-    fun compactThresholdHidesSideLabelsAndUses12dpMarker() {
+    fun compactThresholdHidesSideLabelsAndUses8dpMarker() {
         assertThat(HomeFigureLayout.compact(160f)).isFalse()
         assertThat(HomeFigureLayout.compact(159.9f)).isTrue()
         assertThat(HomeFigureLayout.compact(90f)).isTrue()
         assertThat(HomeFigureLayout.markerDiameterDp(160f)).isEqualTo(ZoneGeometry.HOME_MARKER_DP)
-        assertThat(HomeFigureLayout.markerDiameterDp(159f)).isEqualTo(12f)
-        assertThat(HomeFigureLayout.markerDiameterDp(88f)).isEqualTo(12f)
+        assertThat(HomeFigureLayout.markerDiameterDp(159f)).isEqualTo(8f)
+        assertThat(HomeFigureLayout.markerDiameterDp(88f)).isEqualTo(8f)
     }
 }

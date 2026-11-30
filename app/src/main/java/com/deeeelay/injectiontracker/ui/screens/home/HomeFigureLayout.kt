@@ -7,7 +7,7 @@ import com.deeeelay.injectiontracker.ui.silhouette.ZoneGeometry
  *
  * Figure height is the leftover space after the rest of Home at its natural height,
  * clamped to [[MIN_DP], [MAX_DP]]. Home scrolls only when leftover space is under [MIN_DP].
- * When the figure is under [COMPACT_HEIGHT_DP], R/L are hidden and the last-site marker is 12 dp.
+ * When the figure is under [COMPACT_HEIGHT_DP], R/L are hidden and the last-site dot is 8 dp.
  */
 object HomeFigureLayout {
     const val MIN_DP = 88f
@@ -17,7 +17,7 @@ object HomeFigureLayout {
     const val MAX_DP = DP_PER_BODY_UNIT * ZoneGeometry.BODY_HEIGHT
 
     const val COMPACT_HEIGHT_DP = 160f
-    const val COMPACT_MARKER_DP = 12f
+    const val COMPACT_MARKER_DP = 8f
 
     fun figureHeight(leftoverDp: Float): Float = leftoverDp.coerceIn(MIN_DP, MAX_DP)
 

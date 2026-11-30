@@ -154,7 +154,7 @@ fun silhouetteDrawableName(mode: SilhouetteMode, site: InjectionSite?): String {
 /**
  * Silhouette with code-drawn zone markers.
  *
- * - [SilhouetteMode.Display] (Home): [markedSite] is the last site, drawn as the 16 dp Home marker.
+ * - [SilhouetteMode.Display] (Home): [markedSite] is the last site, drawn as a plain dot.
  * - [SilhouetteMode.Select] (Log): sites are not drawn until used: [lastSite] is a solid dot and
  *   [markedSite] is the selection (20 dp disc + check). With no [thighZoom] it is the overview: a
  *   tap on a leg calls [onThighSelected], and one on the abdomen picks the nearest zone. With
@@ -170,7 +170,7 @@ fun InjectionSilhouette(
     hitPadding: Dp = 0.dp,
     window: ZoneGeometry.ViewWindow = ZoneGeometry.FULL_FRAME,
     description: String? = null,
-    /** Overall last-site marker diameter on Home; defaults to the 16 dp glyph. */
+    /** Last-site dot diameter on Home. */
     homeMarkerDiameterDp: Float = ZoneGeometry.HOME_MARKER_DP,
     /** When true, R/L are omitted even if the figure is wide enough (Home compact height). */
     hideSideLabels: Boolean = false,
@@ -263,7 +263,7 @@ fun InjectionSilhouette(
                     if (mode == SilhouetteMode.Display) {
                         markedSite?.let { site ->
                             val c = ZoneGeometry.markerCenter(site, size.width, size.height, window)
-                            drawHomeMarker(Offset(c.x, c.y), colors.primary, colors.surface, homeMarkerDiameterDp)
+                            drawHomeMarker(Offset(c.x, c.y), colors.onSurfaceVariant, homeMarkerDiameterDp)
                         }
                     } else {
                         drawSelectMarkers(
@@ -417,19 +417,8 @@ private fun DrawScope.drawSelectMarkers(
     }
 }
 
-private fun DrawScope.drawHomeMarker(
-    c: Offset,
-    primary: Color,
-    surface: Color,
-    diameterDp: Float = ZoneGeometry.HOME_MARKER_DP,
-) {
-    val scale = diameterDp / ZoneGeometry.HOME_MARKER_DP
-    val dotR = ZoneGeometry.HOME_DOT_DP.dp.toPx() / 2 * scale
-    val haloR = dotR + ZoneGeometry.HOME_HALO_DP.dp.toPx() * scale
-    val ringStroke = ZoneGeometry.HOME_RING_STROKE_DP.dp.toPx() * scale
-    drawCircle(surface, haloR, c)
-    drawCircle(primary, haloR + ringStroke / 2, c, style = Stroke(ringStroke))
-    drawCircle(primary, dotR, c)
+private fun DrawScope.drawHomeMarker(c: Offset, color: Color, diameterDp: Float) {
+    drawCircle(color, diameterDp.dp.toPx() / 2, c)
 }
 
 /** "Right thigh" or "Left thigh". */

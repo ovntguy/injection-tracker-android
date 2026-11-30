@@ -25,7 +25,7 @@ Scheduling counts from what actually happened: the next dose is set from the tim
 - Setup happens once: medicine name, free-text dosage, frequency, start date and time.
 - Recurring use: a day-before reminder and an at-time reminder, then logging the shot with its time and a body site.
 - Supporting views: a calendar of done and missed logs plus the next upcoming shot, and settings for reminders and the regimen.
-- Reminders are local Android alarms and notifications, restored after reboot.
+- Reminders are local Android alarms and notifications, restored after reboot. Their text names no medicine or dose, because it can show on a locked phone (owner decision).
 
 ## Capabilities and Constraints
 
@@ -47,7 +47,7 @@ Current behavior:
 - From the Calendar a logged shot can be edited (date, time, site) or deleted, and a miss can be deleted.
 - Not present: export, heatmap, back-body map, watch or iOS client, multiple medications.
 
-Technical: Kotlin, Jetpack Compose, Material 3. Package `com.deeeelay.injectiontracker`, minSdk 26, targetSdk 35. Version 1.4 (versionCode 5) as of 2026-11-30.
+Technical: Kotlin, Jetpack Compose, Material 3. Package `com.deeeelay.injectiontracker`, minSdk 26, targetSdk 35. Version 1.5 (versionCode 6) as of 2026-11-30.
 
 Open decision: whether Android backup of injection data (`android:allowBackup="true"`, currently on) is wanted. How it fits with "on-device only" has not been decided.
 

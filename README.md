@@ -35,7 +35,7 @@ Install the debug APK from `app/build/outputs/apk/debug/`.
 - **Dark mode:** follows the system light/dark setting.
 - **Edit regimen:** same fields as setup. Past logs are not rewritten. A start (anchor) change moves the upcoming date to the first slot on the new cadence that is at least one full interval after the last log, so a dose is never due sooner than prescribed; a frequency-only change makes it last log + the new interval.
 
-Reminders: day-before fires at the same clock as the injection minus 24 hours; at-time fires at `nextInjectionAt`. They are scheduled with `AlarmManager` and restored after reboot.
+Reminders: day-before fires at the same clock as the injection minus 24 hours; at-time fires at `nextInjectionAt`. They are scheduled with `AlarmManager` and restored after reboot. Reminder text names no medicine or dose.
 
 Data stays on-device (DataStore + Room). There is no account, backend, export, heatmap, back-body map, Watch/iOS client, or multi-med support.
 
