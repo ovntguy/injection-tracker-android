@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Injection Tracker</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="setup_title">Set up your regimen</string>
+    <string name="setup_subtitle">Let\'s get started</string>
+    <string name="field_medicine_name">Medicine name</string>
+    <string name="field_dosage">Dosage</string>
+    <string name="field_frequency">Frequency</string>
+    <string name="field_start_date">Start date</string>
+    <string name="field_start_time">Start time</string>
+    <string name="field_date">Date</string>
+    <string name="field_time">Time</string>
+    <string name="action_save_and_continue">Save and continue</string>
+    <string name="action_save_changes">Save changes</string>
+    <string name="action_save_log">Save log</string>
+    <string name="action_log_injection">Log injection</string>
+    <string name="action_mark_as_missed">Mark as missed</string>
+    <string name="action_edit_regimen">Edit regimen</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_mark_missed">Mark missed</string>
+    <string name="action_enable">Enable</string>
+    <string name="action_back">Back</string>
+    <string name="action_ok">OK</string>
+
+    <string name="frequency_every_week">Every week</string>
+    <string name="frequency_every_other_week">Every other week</string>
+
+    <string name="home_next_shot">Next shot</string>
+    <string name="home_last_site">Last site</string>
+    <string name="home_no_shots_yet">No shots logged yet</string>
+    <string name="home_last_site_description">Last site: %1$s, %2$s</string>
+    <string name="home_marked_missed">Marked missed · schedule updated</string>
+    <string name="home_notif_denied">Notifications are off. Reminders won’t fire until you allow them.</string>
+    <string name="home_dose_frequency">%1$s · %2$s</string>
+
+    <string name="log_done_title">Log injection</string>
+    <string name="log_done_tap_site">Tap where you injected</string>
+    <string name="error_save_failed">Couldn\'t save. Please try again.</string>
+    <string name="log_done_future_error">That time is in the future. Pick a time up to now.</string>
+    <string name="silhouette_side_right">R</string>
+    <string name="silhouette_side_left">L</string>
+    <string name="log_readout_empty">Tap a spot on the figure</string>
+    <string name="log_readout_last_time">Last time: %1$s · %2$s</string>
+
+    <string name="missed_title">Mark as missed?</string>
+    <string name="missed_body">Your next dose will be scheduled from now, not the original due time. No site is recorded.</string>
+
+    <string name="calendar_title">Calendar</string>
+    <string name="calendar_done">Done</string>
+    <string name="calendar_missed">Missed</string>
+    <string name="calendar_upcoming">Upcoming</string>
+    <string name="calendar_nothing_logged">Nothing logged this day</string>
+    <string name="calendar_row_done">Done · %1$s</string>
+    <string name="calendar_row_missed">Marked at %1$s</string>
+    <string name="calendar_row_next_shot">Next shot</string>
+    <string name="calendar_row_upcoming">%1$s · %2$s</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_reminders">Reminders</string>
+    <string name="settings_day_before">Day before</string>
+    <string name="settings_day_before_support">24 hours before your shot</string>
+    <string name="settings_when_due">When it\'s due</string>
+    <string name="settings_notifications_off">Notifications are off for this app</string>
+    <string name="settings_turn_on">Turn on</string>
+    <string name="settings_regimen">Regimen</string>
+    <string name="settings_regimen_headline">%1$s %2$s</string>
+
+    <string name="edit_regimen_title">Edit regimen</string>
+    <string name="snackbar_regimen_updated">Regimen updated</string>
+
+    <string name="notif_channel_name">Injection reminders</string>
+    <string name="notif_channel_desc">Day-before and at-time injection reminders</string>
+    <string name="notif_day_before_title">Injection tomorrow</string>
+    <string name="notif_day_before_text">%1$s is due tomorrow at %2$s</string>
+    <string name="notif_at_time_title">Time for your injection</string>
+    <string name="notif_at_time_text">%1$s %2$s is due now</string>
+
+    <string name="site_left_upper_arm_proximal">Left upper arm (high)</string>
+    <string name="site_left_upper_arm_mid">Left upper arm (mid)</string>
+    <string name="site_left_upper_arm_distal">Left upper arm (low)</string>
+    <string name="site_right_upper_arm_proximal">Right upper arm (high)</string>
+    <string name="site_right_upper_arm_mid">Right upper arm (mid)</string>
+    <string name="site_right_upper_arm_distal">Right upper arm (low)</string>
+    <string name="site_left_abdomen_proximal">Left abdomen (upper)</string>
+    <string name="site_left_abdomen_mid">Left abdomen (mid)</string>
+    <string name="site_left_abdomen_distal">Left abdomen (lower)</string>
+    <string name="site_right_abdomen_proximal">Right abdomen (upper)</string>
+    <string name="site_right_abdomen_mid">Right abdomen (mid)</string>
+    <string name="site_right_abdomen_distal">Right abdomen (lower)</string>
+    <string name="site_left_upper_thigh_proximal">Left thigh (high)</string>
+    <string name="site_left_upper_thigh_mid">Left thigh (mid)</string>
+    <string name="site_left_upper_thigh_distal">Left thigh (low)</string>
+    <string name="site_right_upper_thigh_proximal">Right thigh (high)</string>
+    <string name="site_right_upper_thigh_mid">Right thigh (mid)</string>
+    <string name="site_right_upper_thigh_distal">Right thigh (low)</string>
+
+    <string name="error_required">Required</string>
+</resources>
